@@ -1,0 +1,13 @@
+title: libsl - Journal de Bord
+description: Suivi de progression et objectifs de la bibliothèque libsl.
+theme: minima
+baseurl: ""
+navigation:
+  home: index.html
+  journal: journal.html
+  changelog: changelog.html
+
+# Configuration des plugins
+plugins:
+  - jekyll-include-cache
+  - jekyll-sitemap

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>libsl | Journal de Bord & Objectifs</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        code, pre { font-family: 'JetBrains Mono', monospace; }
+        .bg-slate-50 { background-color: #f8fafc; }
+        .status-badge { font-size: 0.75rem; padding: 2px 8px; border-radius: 9999px; font-weight: 600; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+
+    <!-- Navigation -->
+    <nav class="max-w-5xl mx-auto px-6 py-8 flex justify-between items-center">
+        <div class="text-xl font-bold tracking-tighter">libsl</div>
+        <div class="space-x-6 text-sm font-medium text-slate-600">
+            <a href="index.html" class="text-indigo-600">Dashboard</a>
+            <a href="journal.html" class="hover:text-indigo-600">Journal</a>
+            <a href="changelog.html" class="hover:text-indigo-600">Changelog</a>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto px-6 pb-20">
+        <header class="mb-16">
+            <h1 class="text-4xl font-bold mb-4">Tableau de bord de développement</h1>
+            <p class="text-slate-600 max-w-2xl">Suivi de progression, objectifs prioritaires et journal de bord de la bibliothèque <code class="bg-slate-200 px-1 rounded">libsl</code>.</p>
+        </header>
+
+        <div class="grid lg:grid-cols-3 gap-12">
+            <!-- Colonne : Objectifs Prioritaires -->
+            <div class="lg:col-span-1 space-y-8">
+                <section>
+                    <h2 class="text-xl font-bold mb-6 flex items-center gap-2">
+                        <span class="w-2 h-2 bg-indigo-600 rounded-full"></span>
+                        Objectifs Prioritaires
+                    </h2>
+                    <div class="space-y-6">
+                        <div class="relative pl-8 border-l-2 border-indigo-600">
+                            <span class="absolute -left-[5px] top-0 w-2 h-2 bg-indigo-600 rounded-full"></span>
+                            <div class="flex justify-between items-start mb-1">
+                                <span class="status-badge bg-blue-100 text-blue-700">En cours</span>
+                                <span class="text-xs text-slate-400">Priorité 1</span>
+                            </div>
+                            <h3 class="font-bold text-sm">Raffinement du `log::entry`</h3>
+                            <p class="text-sm text-slate-600 mt-1">Définir une structure de sortie cohérente pour les entrées de logs (types, formats, métadonnées).</p>
+                        </div>
+
+                        <div class="relative pl-8 border-l-2 border-indigo-600">
+                            <span class="absolute -left-[5px] top-0 w-2 h-2 bg-indigo-600 rounded-full"></span>
+                            <div class="flex justify-between items-start mb-1">
+                                <span class="status-badge bg-blue-100 text-blue-700">À venir</span>
+                                <span class="text-xs text-slate-400">Priorité 2</span>
+                            </div>
+                            <h3 class="font-bold text-sm">Architecture "Arbre de Sujets"</h3>
+                            <p class="text-sm text-slate-600 mt-1">Extension de la classe <code class="bg-slate-200 px-1 rounded">log</code> en un arbre de sujets (bloc/sous-bloc) avec gestion dynamique des indentations.</p>
+                        </div>
+
+                        <div class="relative pl-8 border-l-2 border-slate-300">
+                            <span class="absolute -left-[5px] top-0 w-2 h-2 bg-slate-300 rounded-full"></span>
+                            <div class="flex justify-between items-start mb-1">
+                                <span class="status-badge bg-slate-100 text-slate-600">À venir</span>
+                                <span class="text-xs text-slate-400">Priorité 3</span>
+                            </div>
+                            <h3 class="font-bold text-sm">Tests de Performance</h3>
+                            <p class="text-sm text-slate-600 mt-1">Mesure de l'impact de l'écriture asynchrone sur le thread principal sous charge maximale.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Colonne : Journal de Séance (Débriefing) -->
+            <div class="lg:col-span-2">
+                <section>
+                    <h2 class="text-xl font-bold mb-6 flex items-center gap-2">
+                        <span class="w-2 h-2 bg-green-600 rounded-full"></span>
+                        Journal de Séance
+                    </h2>
+                    <div class="space-y-8">
+                        <!-- Entrée Journal 1 -->
+                        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                            <div class="flex justify-between items-center mb-4">
+                                <time class="text-sm font-medium text-slate-400">2026-12-02</time>
+                                <span class="text-xs font-bold uppercase tracking-wider text-green-600 bg-green-50 px-2 py-1 rounded">Terminé</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">Session : Sécurisation de `sl::object`</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Correction des crashs liés aux parents nuls lors du détachement d'objets. Implémentation du flag de suppression sécurisée.
+                            </p>
+                            <div class="mt-4 pt-4 border-t border-slate-100">
+                                <span class="text-xs font-bold text-slate-400 uppercase">Prochaine étape :</span>
+                                <p class="text-sm text-slate-600">Débuter le prototypage de la structure d'arbre pour les logs.</p>
+                            </div>
+                        </div>
+
+                        <!-- Entrée Journal 2 -->
+                        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm opacity-75">
+                            <div class="flex justify-between items-center mb-4">
+                                <time class="text-sm font-medium text-slate-400">2026-12-01</time>
+                                <span class="text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2 py-1 rounded">En cours</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">Session : Analyse Valgrind</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Passage en revue des fuites de mémoire sur le module `playground`. Identification du problème de suppression systématique.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="max-w-5xl mx-auto px-6 py-12 text-center text-slate-400 text-sm">
+        &copy; 2026 libsl - Projet Personnel.
+    </footer>
+</body>
+</html>

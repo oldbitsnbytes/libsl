@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Changelog - libsl</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        code, pre { font-family: 'JetBrains Mono', monospace; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+
+    <nav class="max-w-4xl mx-auto px-6 py-8 flex justify-between items-center">
+        <div class="text-xl font-semibold tracking-tighter">libsl</div>
+        <div class="space-x-6 text-sm font-medium text-slate-600">
+            <a href="index.html" class="hover:text-indigo-600">Projet</a>
+            <a href="journal.html" class="hover:text-indigo-600">Journal</a>
+            <a href="changelog.html" class="text-indigo-600">Changelog</a>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-6 py-12">
+        <h1 class="text-4xl font-bold mb-12">Historique des versions</h1>
+        
+        <div class="space-y-12">
+            <section class="border-l-4 border-indigo-600 pl-6 py-2">
+                <div class="flex justify-between items-baseline">
+                    <h2 class="text-2xl font-bold">v1.0.14</h2>
+                    <span class="text-sm font-medium text-slate-400">2026-12-02</span>
+                </div>
+                <ul class="mt-4 space-y-2 text-slate-600">
+                    <li><span class="font-bold text-indigo-600">Mise à jour :</span> <code class="bg-slate-200 px-1 rounded">sl::object</code>. Les méthodes <code class="bg-slate-200 px-1 rounded">next()</code> et <code class="bg-slate-200 px-1 rounded">previous()</code> sont désormais virtuelles pour supporter le polymorphisme.</li>
+                    <li><span class="font-bold text-indigo-600">Documentation :</span> Exécution complète du protocole de mise à jour des docs.</li>
+                </ul>
+            </section>
+
+            <section class="border-l-4 border-slate-200 pl-6 py-2">
+                <div class="flex justify-between items-baseline">
+                    <h2 class="text-2xl font-bold">v1.0.13</h2>
+                    <span class="text-sm font-medium text-slate-400">2026-12-01</span>
+                </div>
+                <ul class="mt-4 space-y-2 text-slate-600">
+                    <li><span class="font-bold text-indigo-600">Correction :</span> Ajout de contrôles de sécurité sur <code class="bg-slate-200 px-1 rounded">detach()</code> pour prévenir les accès aux parents nuls.</li>
+                    <li><span class="font-bold text-indigo-600">Documentation :</span> Mise à jour des résultats de tests dans le README.</li>
+                </ul>
+            </section>
+
+            <section class="border-l-4 border-slate-200 pl-6 py-2">
+                <div class="flex justify-between items-baseline">
+                    <h2 class="text-2xl font-bold">v1.0.12</h2>
+                    <span class="text-sm font-medium text-slate-400">2026-12-01</span>
+                </div>
+                <ul class="mt-4 space-y-2 text-slate-600">
+                    <li><span class="font-bold text-indigo-600">Documentation :</span> Mise à jour avec les données du journal de logs.</li>
+                </ul>
+            </section>
+        </div>
+    </main>
+
+    <footer class="max-w-4xl mx-auto px-6 py-12 text-center text-slate-400 text-sm">
+        &copy; 2026 libsl - Projet Personnel.
+    </footer>
+</body>
+</html>

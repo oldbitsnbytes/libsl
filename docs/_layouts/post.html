@@ -1,0 +1,23 @@
+---
+layout: post
+title: "{{ page.title }}"
+date: {{ page.date | date: "%Y-%m-%d" }}
+---
+<article class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm mb-8">
+    <div class="flex justify-between items-center mb-4">
+        <time class="text-sm font-medium text-slate-400">{{ page.date }}</time>
+        <span class="text-xs font-bold uppercase tracking-wider {{ page.status == 'Terminé' ? 'text-green-600 bg-green-50 px-2 py-1 rounded' : 'text-blue-600 bg-blue-50 px-2 py-1 rounded' }}">
+            {{ page.status }}
+        </span>
+    </div>
+    <h3 class="text-xl font-bold mb-2">{{ page.title }}</h3>
+    <div class="text-slate-600 text-sm leading-relaxed">
+        {{ content }}
+    </div>
+    {% if page.next_step %}
+    <div class="mt-4 pt-4 border-t border-slate-100">
+        <span class="text-xs font-bold text-slate-400 uppercase">Prochaine étape :</span>
+        <p class="text-sm text-slate-600">{{ page.next_step }}</p>
+    </div>
+    {% endif %}
+</article>
