@@ -31,33 +31,6 @@ This project and subsequent projects that depend on it are personal hobbies and 
 - **`playground`**: A test environment for validating core library functionality, such as scanner results.
 - **`rem` (namespace)**: Provides identifiers for return codes, message channels, and workflow actions.
  
-## Latest Test Results
-Console Output:
-```text
-file: object.cxx          Line #19   ⨍:sl::object::object(sl::object*)
- Now testing scanner with 42.042
-scanned: [42.042]:f32 -> ✓ Ready;
-✓ Ready
-file: object.cxx          Line #10   ⨍:sl::object::~object()
-Note: systematic auto-delete is temporary and only during the primary tests.
-'can delete' flag (delete ok on children destruction) will be implemented eventually.
-file: object.cxx          Line #10   ⨍:sl::object::~object()
-Note: systematic auto-delete is temporary and only during the primary tests.
-'can delete' flag (delete ok on children destruction) will be implemented eventually.
-log::file::close filesystem : [👍 Ok].
-playground::run() returned: Ready
-```
-
-Log File (playground_logs.log):
-```text
-08:43:17.192::Info [main thread] log::file::open :[08:43:17.673]
-file: playground.cxx      Line #7   ⨍:playground::start_log_thread()
-    Started logbook thread.
-08:43:17.723::Message Starting log thread.
-file: playground.cxx      Line #14   ⨍:playground::end_log_thread()
-log::file::close filesystem @08:43:18.303 : [👍 Ok].
-```
- 
 ## Building
 The project is built using CMake.
 ```bash
@@ -69,3 +42,5 @@ make -j$(nproc)
  
 ## License
 See the [LICENSE](LICENSE) file for details.
+## Author
+- ** `@2023; 2026, Serge Lussier (oldbitsnbytes)`; Contains some external adapted open source code from other author's name mentionned where it is used.  
