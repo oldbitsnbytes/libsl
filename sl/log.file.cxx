@@ -8,12 +8,6 @@
 #include <iostream>
 
 
-log::wrap::~wrap()
-{
-    std::cout << "log::wrap::~wrap() -> " << _fnb << std::endl;
-    _fnb->detach();
-    delete _fnb; ///< if children are still alive, then just too bad now they're deleted.
-}
 
 log::file::file(std::string log_filename, std::ios_base::openmode mode_) {
     filename = std::move(log_filename);

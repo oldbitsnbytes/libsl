@@ -23,6 +23,8 @@ class object {
     object* _parent{nullptr};
 
     CLASSNAME_START(object)
+protected:
+    std::string _id{"anon"}; ///< Expansive, but very useful for the development...
 public:
 
     using iterator = std::vector<object*>::iterator;
@@ -37,11 +39,13 @@ public:
     object &operator=(object &&) = delete;
 
     object(object* parent_object);
+    object(object* parent_object, std::string name);
 
     virtual std::string serialize();
     virtual object*  next();
     virtual object*  previous();
     virtual rem::code detach();
+    virtual std::string const& id() { return _id;}
 #pragma region links
     template<typename T=sl::object> T* parent();
 protected:

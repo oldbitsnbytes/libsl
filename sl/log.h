@@ -118,21 +118,22 @@ public:
         friend class log;
         u8 _indentation_width{2};
         u8 _depth{0};  ///< 0 = root; beginning. -> indentation = depth * indentation_width;
-        std::string _title{};
+        //std::string _title{}; -- replaced by object::_id.
         std::vector<log::entry> _entries{};
-        
+        CLASSNAME_DERIVED(log::fnb)
     public:
 
         fnb(fnb* parent_bloc_, std::string_view title_);
-        fnb(const fnb& s){ _indentation_width=s._indentation_width; _depth=s._depth; _title=s._title; _entries=s._entries; }
-        fnb(fnb&& s){ _indentation_width=s._indentation_width; _depth=s._depth; _title=s._title; _entries=s._entries; }
-        fnb& operator=(const fnb& s) { _indentation_width=s._indentation_width; _depth=s._depth; _title=s._title; _entries=s._entries; return *this;}
-        fnb& operator=(fnb&& s) { _indentation_width=s._indentation_width; _depth=s._depth; _title=s._title; _entries=s._entries; return *this;}
+        fnb(const fnb& s){ _indentation_width=s._indentation_width; _depth=s._depth; _id=s._id; _entries=s._entries; }
+        fnb(fnb&& s) noexcept { _indentation_width=s._indentation_width; _depth=s._depth;  _id=s._id; _entries=s._entries; }
+        fnb& operator=(const fnb& s) { _indentation_width=s._indentation_width; _depth=s._depth;  _id=s._id; _entries=s._entries; return *this;}
+        fnb& operator=(fnb&& s) noexcept { _indentation_width=s._indentation_width; _depth=s._depth; _id=s._id;  _entries=s._entries; return *this;}
 
         ~fnb() override; ///< RAII auto close subject on out of scope.
         // < RAII Sujet ferm&eacute; automatiquement &agrave; la destruction de l'instance -> &agrave; la sortie de la port&eacute;e.
-        rem::code  padd(std::string& txt);
+        rem::code  indent(std::string& txt);
         std::string const& title();
+        std::string details();
         // --- Declarer les routine de formattage; structure et logistique du streaming.
         //...
     };

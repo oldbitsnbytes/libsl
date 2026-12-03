@@ -8,6 +8,7 @@ namespace sl {
 object::~object()
 {
     std::cout << rem::this_location() << std::endl;
+    std::cout << "destructor->[" << _id << "]" << std::endl;
     for (auto *c:_children) { delete c; }
 }
 
@@ -19,6 +20,19 @@ object::object(object *parent_object):_parent(parent_object)
         _parent->_children.push_back(this);
         _pos = --_parent->_children.end();
     }
+}
+
+object::object(object *parent_object, std::string name):_parent(parent_object), _id(std::move(name))
+{
+    std::cout << rem::this_location() << std::endl;
+    std::cout << "constructor->[" << _id << "]" << std::endl;
+    if (_parent) {
+        _parent->_children.push_back(this);
+        _pos = --_parent->_children.end();
+        std::cout << "parent id:[" << _parent->_id << "]" << std::endl;
+        return;
+    }
+    std::cout << id() << " has no parent." << std::endl;
 }
 
 

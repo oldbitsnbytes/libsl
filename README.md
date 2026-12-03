@@ -43,4 +43,5 @@ make -j$(nproc)
 ## License
 See the [LICENSE](LICENSE) file for details.
 ## Author
-- ** `@2023; 2026, Serge Lussier (oldbitsnbytes)`; Contains some external adapted open source code from other author's name mentionned where it is used.  
+- **`@2023; 2026, Serge Lussier (oldbitsnbytes)`**
+- Contains some external adapted open source code from other author's name, mentionned where it is used.  

@@ -30,30 +30,42 @@ namespace {log::fnb root_subject(nullptr, "root-bloc");}
 log::fnb* log::_current_fnb{&root_subject};
 
 
-log::fnb::fnb(fnb *parent_bloc_, std::string_view title_): sl::object(parent_bloc_), _title(title_)
+log::fnb::fnb(fnb *parent_bloc_, std::string_view title_): sl::object(parent_bloc_,title_.data())
 {
     _depth = parent_bloc_ ? parent_bloc_->_depth + 1 : 0;
 }
 
+log::wrap::~wrap()
+{
+    std::cout << "log::wrap::~wrap() -> " << _fnb << std::endl;
+    std::cout << "  ->[" << _fnb->id() << "]" << std::endl;
+    if (auto p = _fnb->parent<log::fnb>(); p) {
+        log::_current_fnb = p;
+        std::cout << "~fnb() back to parent bloc -> " << log::_current_fnb->id() << std::endl;
+    }
+    else {
+        log::_current_fnb = &root_subject; ///< make sure _current_fnb is set.
+        std::cout << "~fnb() -> " << log::_current_fnb->id()  << std::endl;
+        if (_fnb != &root_subject) {
+            _fnb->detach(); ///< Bypass object::~object to prevent double free; in the future.
+            delete _fnb; ///< if children are still alive, then just too bad now they're deleted.
+        }
+    }
+}
+
 log::fnb::~fnb()
 {
-    std::cout << "~fnb() -> " << _title << std::endl;
-    std::cout << " check " << _title << " -> has parent? " << (parent<log::fnb>() ? "true" : "false") << std::endl;
-    _title.clear();
+    std::cout << "~fnb() -> " << id() << std::endl;
+    std::cout << " check " << id() << " -> has parent? " << (parent<log::fnb>() ? "true" : "false") << std::endl;
+
     if (parent<log::fnb>()) {
-        log::_current_fnb = parent<log::fnb>();
-        std::cout << "~fnb() back to parent bloc -> " << log::_current_fnb->_title << std::endl;
-        return;
-    }
-    if (this != &root_subject) {
-        log::_current_fnb = &root_subject;
-        std::cout << "~fnb() -> " << log::_current_fnb->_title  << std::endl;
+
         return;
     }
     std::cout << "~fnb() -> Log ends. no root-bloc." << std::endl;
 }
 
-rem::code log::fnb::padd(std::string &txt)
+rem::code log::fnb::indent(std::string &txt)
 {
     if (!_depth)
         return rem::Rejected;
@@ -63,15 +75,27 @@ rem::code log::fnb::padd(std::string &txt)
 }
 
 
-std::string const & log::fnb::title() { return _title;}
+std::string const & log::fnb::title() { return id();}
+
+std::string log::fnb::details()
+{
+    std::string text;
+    text += "id    [" + id() + "]\n";
+    text += "depth [" + std::to_string(_depth) + "]\n";
+    text += "width [" + std::to_string(_depth * _indentation_width) + "]\n";
+    return text;
+}
 
 log::fnb* log::current_fnb() { return log::_current_fnb; }
 
 log::wrap log::begin(std::source_location &&loc)
 {
     std::cout << rem::this_location() << std::endl;
-    std::cout << "check log::current_fnb()-> [" << log::current_fnb()->_title << "]" << std::endl;
+    std::cout << "check log::current_fnb()-> [" << log::current_fnb()->id() << "]" << std::endl;
     auto* bloc= new log::fnb(log::current_fnb(), rem::this_location(std::move(loc)));
+    std::cout << "new bloc classname " << bloc->class_name() << std::endl;
+    std::cout << "details :\n";
+    std::cout << bloc->details() << std::endl;
     return {bloc};
 }
 
