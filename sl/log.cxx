@@ -38,7 +38,7 @@ log::fnb::fnb(fnb *parent_bloc_, std::string_view title_): sl::object(parent_blo
 log::wrap::~wrap()
 {
     std::cout << "log::wrap::~wrap() -> " << _fnb << std::endl;
-    std::cout << "  ->[" << _fnb->id() << "]" << std::endl;
+    std::cout << _fnb->details() << std::endl;
     if (auto p = _fnb->parent<log::fnb>(); p) {
         log::_current_fnb = p;
         std::cout << "~fnb() back to parent bloc -> " << log::_current_fnb->id() << std::endl;
@@ -55,14 +55,14 @@ log::wrap::~wrap()
 
 log::fnb::~fnb()
 {
-    std::cout << "~fnb() -> " << id() << std::endl;
-    std::cout << " check " << id() << " -> has parent? " << (parent<log::fnb>() ? "true" : "false") << std::endl;
-
-    if (parent<log::fnb>()) {
-
-        return;
-    }
-    std::cout << "~fnb() -> Log ends. no root-bloc." << std::endl;
+    // std::cout << "~fnb() -> " << id() << std::endl;
+    // std::cout << " check " << id() << " -> has parent? " << (parent<log::fnb>() ? "true" : "false") << std::endl;
+    //
+    // if (parent<log::fnb>()) {
+    //
+    //     return;
+    // }
+    // std::cout << "~fnb() -> Log ends. no root-bloc." << std::endl;
 }
 
 rem::code log::fnb::indent(std::string &txt)
@@ -79,10 +79,13 @@ std::string const & log::fnb::title() { return id();}
 
 std::string log::fnb::details()
 {
-    std::string text;
+    std::string text="        fnb details     \n";
+              text +="-------------------------\n";
     text += "id    [" + id() + "]\n";
     text += "depth [" + std::to_string(_depth) + "]\n";
     text += "width [" + std::to_string(_depth * _indentation_width) + "]\n";
+    text+="-------------------------\n";
+    text+="   fnb details end    \n";
     return text;
 }
 
@@ -90,12 +93,12 @@ log::fnb* log::current_fnb() { return log::_current_fnb; }
 
 log::wrap log::begin(std::source_location &&loc)
 {
-    std::cout << rem::this_location() << std::endl;
-    std::cout << "check log::current_fnb()-> [" << log::current_fnb()->id() << "]" << std::endl;
+    // std::cout << rem::this_location() << std::endl;
+    // std::cout << "check log::current_fnb()-> [" << log::current_fnb()->id() << "]" << std::endl;
     auto* bloc= new log::fnb(log::current_fnb(), rem::this_location(std::move(loc)));
-    std::cout << "new bloc classname " << bloc->class_name() << std::endl;
-    std::cout << "details :\n";
-    std::cout << bloc->details() << std::endl;
+    // std::cout << "new bloc classname " << bloc->class_name() << std::endl;
+    // std::cout << "details :\n";
+    // std::cout << bloc->details() << std::endl;
     return {bloc};
 }
 

@@ -139,10 +139,13 @@ scanner& scanner::operator=(const std::pair<const Integers::u8*, size_t>& u8str)
  */
 scanner::numbers::Result scanner::scan_num_expr()
 {
+    std::cout << rem::this_location() << std::endl;
     auto _ = log::begin();
+    std::cout << _._fnb->details() << std::endl;
 
     if (scanner::numbers data(*this); !!data())
     {
+        log::debug << "testing..." << log::eol;
         sync();
         return {rem::Ready, data};
     }

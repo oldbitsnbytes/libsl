@@ -114,11 +114,11 @@ public:
  * @note Je ne suis pas encore fix&eacute; sur le nom de cette structure de donn&eacutel;es d&ucirc; &aagrave; son r&ocirc;le.
  *       Not fixed on the name of this data structure due to its role.
  */
-    class fnb : public sl::object{
+    class fnb {
         friend class log;
         u8 _indentation_width{2};
         u8 _depth{0};  ///< 0 = root; beginning. -> indentation = depth * indentation_width;
-        //std::string _title{}; -- replaced by object::_id.
+
         std::vector<log::entry> _entries{};
         CLASSNAME_DERIVED(log::fnb)
     public:
@@ -139,15 +139,7 @@ public:
     };
 
 
-    class wrap {
-        friend class log;
-        log::fnb* _fnb{nullptr};
-        friend class log;
-        wrap(log::fnb* fn){ _fnb = fn; }
-    public:
-        ~wrap();
 
-    };
     struct file {
         std::ostream*   file_ptr{nullptr}; ///< Ununsed yet, for future 'under-screen' console output alternative...
         // Inutilisé, pour les futures sorties alternatives en sous-écrans
@@ -196,7 +188,6 @@ public:
     rem::code stop();
     rem::code open(std::ios_base::openmode a_mode);
     rem::code close();
-
 
     static log::fnb* current_fnb();
     static log::wrap  begin(std::source_location&& loc = std::source_location::current());
