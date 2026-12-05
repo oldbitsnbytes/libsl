@@ -446,7 +446,6 @@ std::string string::bytes(Byte* ASeq, size_t num_bytes)
     std::string outstr{};
     Byte* B = ASeq;
 
-    auto sz = std::strlen(reinterpret_cast<char*>(ASeq));
     for (size_t X = 0; X < num_bytes;  X++)
     {
         if (*B==27)
