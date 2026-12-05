@@ -12,7 +12,6 @@ A C++ library for managing console-based text journals. It includes logging, obj
 - To start a new (inner) RAII scope:
 ```code 
      auto _ = log::enter(); // For now the default "scope title" is the call to std::source_location : current.  
-     // back to parent scope when local variable '-' is destroyed.
 ```
 - RAII managed. log::scope::~scope() makes current scope global pointer to points back to the parent scope - root scope being the persistant root parent. 
 - **Thread-Safe Asynchronous I/O:** Logging operations are handled by a background thread to prevent blocking the main execution.
