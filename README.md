@@ -1,11 +1,11 @@
-# sl - Standalone C++ Console Text Journal Library, support class tools. 
+# sl - Standalone C++ Console Text Journal Library and other support class tools. 
 
 A C++ library for managing console-based text journals. It includes logging, object management, and string analysis tools.
 
 ## Author
 **Serge Lussier (oldbitsnbytes)**
 
-- This project is a personal hobby project and not intended to be a standard nor conformed nor professional.  
+- This project is a personal hobby project and not intended to be a standard nor conformed nor professional one.  
 
 ## Features
 - **Hierarchical Scoped Logging:** Log entries can be  grouped into scopes as indented lines (e.g., functions, loops) to trace execution flow
@@ -14,7 +14,7 @@ A C++ library for managing console-based text journals. It includes logging, obj
      auto _ = log::enter(); // For now the default "scope title" is the call to std::source_location : current.  
      // back to parent scope when local variable '-' is destroyed.
 ```
-
+- RAII managed. log::scope::~scope() makes current scope global pointer to points back to the parent scope - root scope being the persistant root parent. 
 - **Thread-Safe Asynchronous I/O:** Logging operations are handled by a background thread to prevent blocking the main execution.
 - ---
 - **Tree-Based Object Management:** An `object` system for managing entities in a structured hierarchy.
