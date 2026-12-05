@@ -90,7 +90,7 @@ public:
     // book 'channels' - outputs book::ent instances
     // Grâce á la recherche google ( possiblement l'IA ) à-propos de std::endl, je me suis rendu compte que  je pouvais
     // faire semblabe ici aussi et que ça économise grandement en cpu en pré-instantiant les channels d'entrés globales statiques au lieu de
-    // re-créer systématiquement des book::ent en fou á chaque invocation!
+    // re-créer systématiquement des log::ent en fou á chaque invocation!
     static log::entry error      ;
     static log::entry status     ;
     static log::entry warning    ;
@@ -116,22 +116,16 @@ public:
  */
 
     struct scope {
-        // ... vos membres (parent, title, etc.) ...
         friend class log;
         scope* _parent{nullptr};
         u8 _indentation_width{2};
         u8 _depth{0};  ///< 0 = root; beginning. -> indentation = depth * indentation_width;
         std::string _title{};
-        //std::vector<log::entry> _entries{};
+        //std::vector<log::entry> _entries{}; -- For future use;
         bool dead = false;
 
         scope(scope* parent_bloc_, std::string_view title_);
-        // 1. Constructeur de mouvement (Move Constructor)
-        // Il est appelé lors de : auto _ = log::enter();
         scope(scope&& other) noexcept {
-            // On copie les données manuellement ou via une fonction privée
-            // pour éviter d'appeler l'opérateur d'affectation de mouvement
-            // qui pourrait causer des problèmes de logique ou de récursion.
             _parent = other._parent;
             _title = other._title;
             _depth = other._depth;
@@ -140,18 +134,11 @@ public:
             // IMPORTANT : On met à jour le pointeur global vers 'this' (la nouvelle adresse)
             log::_current_scope = this;
         }
-
-        // 2. Opérateur d'affectation de mouvement (Move Assignment)
-        // On le définit pour être complet, mais on l'utilise avec précaution.
         scope& operator=(scope&& other) noexcept {
             if (this != &other) {
                 // On copie les données
                 _parent = other._parent;
                 _title = other._title;
-                // ...
-
-                // Note : On ne touche pas à log::_current_scope ici
-                // car si 'this' était déjà le scope actuel, son adresse n'a pas changé.
             }
             return *this;
         }
