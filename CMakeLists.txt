@@ -26,6 +26,7 @@ set(HEADERS
     ${SRC_PREFIX}/scanner.i.h
     ${SRC_PREFIX}/object.h
     ${SRC_PREFIX}/log.h
+    sl/log.scope.cxx
 
 )
 

@@ -114,31 +114,67 @@ public:
  * @note Je ne suis pas encore fix&eacute; sur le nom de cette structure de donn&eacutel;es d&ucirc; &aagrave; son r&ocirc;le.
  *       Not fixed on the name of this data structure due to its role.
  */
-    class fnb {
+
+    struct scope {
+        // ... vos membres (parent, title, etc.) ...
         friend class log;
+        scope* _parent{nullptr};
         u8 _indentation_width{2};
         u8 _depth{0};  ///< 0 = root; beginning. -> indentation = depth * indentation_width;
+        std::string _title{};
+        //std::vector<log::entry> _entries{};
+        bool dead = false;
 
-        std::vector<log::entry> _entries{};
-        CLASSNAME_DERIVED(log::fnb)
-    public:
+        scope(scope* parent_bloc_, std::string_view title_);
+        // 1. Constructeur de mouvement (Move Constructor)
+        // Il est appelé lors de : auto _ = log::enter();
+        scope(scope&& other) noexcept {
+            // On copie les données manuellement ou via une fonction privée
+            // pour éviter d'appeler l'opérateur d'affectation de mouvement
+            // qui pourrait causer des problèmes de logique ou de récursion.
+            _parent = other._parent;
+            _title = other._title;
+            _depth = other._depth;
+            _indentation_width = other._indentation_width;
 
-        fnb(fnb* parent_bloc_, std::string_view title_);
-        fnb(const fnb& s){ _indentation_width=s._indentation_width; _depth=s._depth; _id=s._id; _entries=s._entries; }
-        fnb(fnb&& s) noexcept { _indentation_width=s._indentation_width; _depth=s._depth;  _id=s._id; _entries=s._entries; }
-        fnb& operator=(const fnb& s) { _indentation_width=s._indentation_width; _depth=s._depth;  _id=s._id; _entries=s._entries; return *this;}
-        fnb& operator=(fnb&& s) noexcept { _indentation_width=s._indentation_width; _depth=s._depth; _id=s._id;  _entries=s._entries; return *this;}
+            // IMPORTANT : On met à jour le pointeur global vers 'this' (la nouvelle adresse)
+            log::_current_scope = this;
+        }
 
-        ~fnb() override; ///< RAII auto close subject on out of scope.
-        // < RAII Sujet ferm&eacute; automatiquement &agrave; la destruction de l'instance -> &agrave; la sortie de la port&eacute;e.
+        // 2. Opérateur d'affectation de mouvement (Move Assignment)
+        // On le définit pour être complet, mais on l'utilise avec précaution.
+        scope& operator=(scope&& other) noexcept {
+            if (this != &other) {
+                // On copie les données
+                _parent = other._parent;
+                _title = other._title;
+                // ...
+
+                // Note : On ne touche pas à log::_current_scope ici
+                // car si 'this' était déjà le scope actuel, son adresse n'a pas changé.
+            }
+            return *this;
+        }
         rem::code  indent(std::string& txt);
-        std::string const& title();
-        std::string details();
-        // --- Declarer les routine de formattage; structure et logistique du streaming.
-        //...
+        std::string const& title() const;
+        [[nodiscard]] std::string debug_details() const;
+        // 3. Le Destructeur (Le point critique)
+        ~scope() {
+            // CRUCIAL : On ne doit mettre à jour le pointeur global
+            // QUE si cet objet est bien le scope actuel.
+            if (log::_current_scope == this) {
+                if (_parent) {
+                    log::_current_scope = _parent;
+                } else {
+                    log::_current_scope = &log::_root_scope;
+                }
+            }
+        }
+
+        // Interdire la copie pour garantir la sécurité du pointeur global
+        scope(const scope&) = delete;
+        scope& operator=(const scope&) = delete;
     };
-
-
 
     struct file {
         std::ostream*   file_ptr{nullptr}; ///< Ununsed yet, for future 'under-screen' console output alternative...
@@ -189,12 +225,17 @@ public:
     rem::code open(std::ios_base::openmode a_mode);
     rem::code close();
 
-    static log::fnb* current_fnb();
-    static log::wrap  begin(std::source_location&& loc = std::source_location::current());
-private:
-    static log::fnb* _current_fnb;
-    friend class log::fnb;
 
+    static log::scope  enter(std::source_location&& loc = std::source_location::current());
+
+    static log::scope* current_scope();
+
+private:
+    friend class log::scope;
+
+    static log::scope* _current_scope;
+
+    static log::scope _root_scope;
 };
 
 

@@ -140,12 +140,14 @@ scanner& scanner::operator=(const std::pair<const Integers::u8*, size_t>& u8str)
 scanner::numbers::Result scanner::scan_num_expr()
 {
     std::cout << rem::this_location() << std::endl;
-    auto _ = log::begin();
-    std::cout << _._fnb->details() << std::endl;
+    auto _ = log::enter();
 
+    std::cout << "auto _ scope details:\n" <<  _.debug_details();
+    std::cout << "current log scope: \n" << log::current_scope()->debug_details() << std::endl;
+    log::debug << "scanning numeric expression" << log::eol;
     if (scanner::numbers data(*this); !!data())
     {
-        log::debug << "testing..." << log::eol;
+        log::debug << "sync'ing" << log::eol;
         sync();
         return {rem::Ready, data};
     }
@@ -364,7 +366,7 @@ rem::code scanner::seek(std::size_t offset)
  */
 rem::code scanner::step(std::size_t offset)
 {
-    auto _ = log::begin();
+    auto _ = log::enter();
 
     cursor += offset;
     if (cursor > end) {

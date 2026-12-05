@@ -28,6 +28,7 @@
 #include <functional>
 #include <sl/rem.h>
 #include <sl/colors.h>
+#include <sl/border_glyphes_set.h>
 using namespace Integers;
 
 namespace sl
@@ -135,6 +136,7 @@ public:
     string& operator << (float  c) { _d += std::to_string(c); return *this;}
     string& operator << (std::string_view sv) { _d += sv; return *this; }
     string& operator << (const string& tstr) { _d += tstr._d; return *this; }
+    string& operator << (border_glyphes_set::index b) { _d += border_glyphes_set()[b]; return *this; }
     string& operator<<(rem::channel t);
     string& operator<<(rem::code c);
     template<typename T> string& operator << (const T& t) { std::ostringstream os; os << (t); _d += os.str(); return *this; }

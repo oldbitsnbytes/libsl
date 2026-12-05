@@ -63,10 +63,10 @@ rem::code log::file::push(std::string str) {
     // TODO :
     //        Indent using the indentation value held in the current subject instance:
     std::string line = std::move(str);
-    log::_current_fnb->indent(line);
+    log::_current_scope->indent(line);
 
-    std::cout << log::_current_fnb->details() << std::endl;
-    std::cout << "line :\n" << line << std::endl;
+    // std::cout << log::_current_scope->debug_details() << std::endl;
+    // std::cout << "line :\n" << line << std::endl;
     cached_lines.push_back(std::move(line));
     return rem::Accepted;
 }
