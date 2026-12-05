@@ -90,7 +90,7 @@ public:
     // book 'channels' - outputs book::ent instances
     // Grâce á la recherche google ( possiblement l'IA ) à-propos de std::endl, je me suis rendu compte que  je pouvais
     // faire semblabe ici aussi et que ça économise grandement en cpu en pré-instantiant les channels d'entrés globales statiques au lieu de
-    // re-créer systématiquement des log::ent en fou á chaque invocation!
+    // re-créer-détruire systématiquement des log::entry en fou á chaque invocation!
     static log::entry error      ;
     static log::entry status     ;
     static log::entry warning    ;
