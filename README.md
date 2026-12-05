@@ -1,47 +1,39 @@
-# libsl
- 
-A library of base tools and common components designed to serve as a foundation for other projects.
- 
-## Disclaimer
-This project and subsequent projects that depend on it are personal hobbies and for self-learning purposes. They do not reflect any professional experience, either of the author (Serge Lussier (oldbitsnbytes)) or of others. The set of projects are for personal experimentation.
- 
-## Overview
-`libsl` provides a set of utilities for string manipulation, color management, hierarchical data structures, and lexical analysis. It is intended to be used as a dependency to provide a consistent set of core features across related projects.
- 
-## Features
-- **String Handling**: A `string` class that supports ANSI and CSS color injection, glyph embedding, and tokenization.
-- **Color Management**: Support for a wide range of ANSI color codes and CSS-style color names.
-- **Object Hierarchy**: A tree-based `object` system for managing parent-child relationships and object serialization.
-- **Language Components**: A system for defining types, mnemonics, and operator precedence for parser/compiler construction.
-- **Logging System**: A thread-safe logging system with multi-channel support, asynchronous file writing, and custom exceptions.
-- **Playground**: A testing suite for verifying library components, including scanner functionality and object hierarchy logic.
-- **Glyphs**: A repository of character constants and glyph metadata for UI elements and status indicators.
-- **Status Codes**: A standardized set of return codes (`rem::code`), channels, and actions for consistent error and status reporting.
- 
-## Classes and Components
-- **`sl::string`**: A wrapper around `std::string` providing formatting, coloring, and tokenization.
-- **`sl::color`**: Manages color palettes, ANSI escape sequences, and CSS-compatible values.
-- **`sl::object`**: A base class for hierarchical data structures, facilitating navigation and serialization.
-- **`sl::lang::component`**: A system for defining language types, mnemonics, and operator precedence.
-- **`sl::lang::scanner`**: A utility for scanning string input, supporting numeric parsing in various bases.
-- **`sl::log`**: A logging system providing a thread-safe `entry` structure, asynchronous file writing via a worker thread, and a custom `exception` class.
-- **`sl::grapheme`**: A repository of character constants (glyphs) used for UI elements and status icons.
-- **`sl::glyph`**: A data structure for representing individual glyphs and their properties.
-- **`sl::border_glyphes_set`**: Manages the composition of visual frames and border weights.
-- **`playground`**: A test environment for validating core library functionality, such as scanner results.
-- **`rem` (namespace)**: Provides identifiers for return codes, message channels, and workflow actions.
- 
-## Building
-The project is built using CMake.
-```bash
-mkdir build
-cd build
-cmake ..
-make -j$(nproc)
-```
- 
-## License
-See the [LICENSE](LICENSE) file for details.
+# sl - Standalone C++ Console Text Journal Library
+
+A C++ library for managing console-based text journals. It includes logging, object management, and string analysis tools.
+
 ## Author
-- **`@2023; 2026, Serge Lussier (oldbitsnbytes)`**
-- Contains some external adapted open source code from other author's name, mentionned where it is used.  
+**Serge Lussier (oldbitsnbytes)**
+
+*Note: Code not authored by Serge Lussier is marked with a notice and a link; Also noted when modified and adapted*
+
+## Features
+- **Hierarchical Scoped Logging:** Log entries can be  grouped into scopes as indented lines (e.g., functions, loops) to trace execution flow
+- To start a new (inner) RAII scope:
+```code 
+     auto _ = log::enter();  
+     // back to parent scope when local variable '-' is destroyed.
+```
+- - Return back to parent scope when '-' become out of the current code scope:
+
+
+- **Thread-Safe Asynchronous I/O:** Logging operations are handled by a background thread to prevent blocking the main execution.
+- ---
+- **Tree-Based Object Management:** An `object` system for managing entities in a structured hierarchy.
+- **Expression Scanning:** A scanner for parsing numbers (binary, octal, decimal, hex), identifiers, and expressions.
+- **Visuals:** Support for colors and glyphs for terminal output.
+---
+## Technical Specifications
+- **Standard:** C++20
+- **Database:** SQLite3 integration for the future usage.
+- **Key Components:**
+    - `sl::log`: Scoped logging system.
+    - `sl::object`: Tree-based structure management.
+    - `sl::lang::scanner`: Input analysis and numeric parsing.
+    - `sl::string`: String handling with tokenization and formatting.
+
+## Usage
+The library is modular. Use the `playground/` directory as a reference for examples of how to initialize the log thread, manage objects, and perform scans.
+
+---
+*Open source FREE licences also apply to the code from the author (Serge Lussier).*
