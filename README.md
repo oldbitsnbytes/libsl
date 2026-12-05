@@ -1,21 +1,19 @@
-# sl - Standalone C++ Console Text Journal Library
+# sl - Standalone C++ Console Text Journal Library, support class tools. 
 
 A C++ library for managing console-based text journals. It includes logging, object management, and string analysis tools.
 
 ## Author
 **Serge Lussier (oldbitsnbytes)**
 
-*Note: Code not authored by Serge Lussier is marked with a notice and a link; Also noted when modified and adapted*
+- This project is a personal hobby project and not intended to be a standard nor conformed nor professional.  
 
 ## Features
 - **Hierarchical Scoped Logging:** Log entries can be  grouped into scopes as indented lines (e.g., functions, loops) to trace execution flow
 - To start a new (inner) RAII scope:
 ```code 
-     auto _ = log::enter();  
+     auto _ = log::enter(); // For now the default "scope title" is the call to std::source_location : current.  
      // back to parent scope when local variable '-' is destroyed.
 ```
-- - Return back to parent scope when '-' become out of the current code scope:
-
 
 - **Thread-Safe Asynchronous I/O:** Logging operations are handled by a background thread to prevent blocking the main execution.
 - ---
@@ -27,13 +25,14 @@ A C++ library for managing console-based text journals. It includes logging, obj
 - **Standard:** C++20
 - **Database:** SQLite3 integration for the future usage.
 - **Key Components:**
-    - `sl::log`: Scoped logging system.
-    - `sl::object`: Tree-based structure management.
+    - `sl::log`: Scoped logging system. (In construction)
+    - `sl::object`: Tree-based structure management.(In construction)
     - `sl::lang::scanner`: Input analysis and numeric parsing.
-    - `sl::string`: String handling with tokenization and formatting.
+    - `sl::string`: String handling with tokenization and formatting. 
 
 ## Usage
 The library is modular. Use the `playground/` directory as a reference for examples of how to initialize the log thread, manage objects, and perform scans.
 
 ---
 *Open source FREE licences also apply to the code from the author (Serge Lussier).*
+*Note: Code not authored by Serge Lussier is marked with a notice and a link; Also noted when modified and adapted*
