@@ -5,7 +5,7 @@ A C++ library for managing console-based text journals. It includes logging, obj
 ## Author
 **Serge Lussier (oldbitsnbytes)**
 
-- This project is a personal hobby project and not intended to be a standard nor conformed nor professional one.  
+- This project is a personal hobby project and not intended to be standard and conforming, professional.  
 
 ## Features
 - **Hierarchical Scoped Logging:** Log entries can be  grouped into scopes as indented lines (e.g., functions, loops) to trace execution flow
