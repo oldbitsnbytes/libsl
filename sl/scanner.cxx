@@ -438,7 +438,7 @@ bool scanner::operator--(int)
  *
  * @return A `strwb` object representing the marked line with a Cursor pointer.
  */
-sl::string scanner::mark() const
+std::pair<std::string,std::string> scanner::mark() const
 {
     std::string_view line;
     sl::string      text;
@@ -449,13 +449,14 @@ sl::string scanner::mark() const
     cc = cursor;
     while ((cc < end) && (*cc != '\n') && (*cc != '\r')) ++cc;
     line = {line_start, static_cast<size_t>(cc-line_start)};
-    int len = static_cast<int>(cursor-line_start);
-    if (len < 0) return "";
-    text << line << '\n';
-    if (len>0)
-        text << sl::string::fill(' ', len);
-    text << '^';
-    return *text;
+    auto _ = log::enter();
+    log::debug << "line '" << line << "'" << log::eol;
+    long unsigned int len = static_cast<int>(cursor - line_start);
+    if (len < 0) return {"",""};
+    std::string spc;
+    spc.insert(0,len,' ');
+
+    return {line.data(),std::move(spc)};
 }
 
 
@@ -510,6 +511,7 @@ bool scanner::has_text() const
 
 scanner::numbers::numbers(scanner::numbers const &rhs)
 {
+    auto _ = log::enter();
     segment = rhs.segment;
     num_value = rhs.num_value;
     Base = rhs.Base;
@@ -588,6 +590,13 @@ void scanner::numbers::scale_value()
  */
 scanner::numbers::numbers(scanner&_scanner):scanner_ptr(&_scanner)
 {
+    auto _ = log::enter();
+
+    std::cout << _.debug_details() << std::endl;
+    log::debug << "state:" << log::eol;
+    auto [l,s] = _scanner.mark();
+    log::write << l << log::eol;
+    log::write << s << log::eol;
     begin = cursor = scanner_ptr->cursor;
     end = scanner_ptr->end;
 }

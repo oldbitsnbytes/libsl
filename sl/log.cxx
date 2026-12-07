@@ -33,7 +33,12 @@ log::scope* log::current_scope() {return  log::_current_scope;}
 
 log::scope log::enter(std::source_location&& loc)
 {
-    return std::move(log::scope(log::_current_scope, rem::this_location(std::move(loc))));
+    auto ttl = rem::this_location(std::move(loc));
+
+    auto _ = log::scope(log::_current_scope, std::move(ttl));
+    log::message << _._title << log::eol;
+    return _;
+    //return std::move(log::scope(log::_current_scope, rem::this_location(std::move(loc))));
 }
 
 std::mutex log::entry::ent_mtx{};

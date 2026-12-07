@@ -106,6 +106,7 @@ public:
     static log::entry interrupted;
     static log::entry aborted    ;
     static log::entry segfault   ;
+    static log::entry title      ;
     // -------------------------------------------------
 #pragma endregion log_channels
 
@@ -161,6 +162,8 @@ public:
         // Interdire la copie pour garantir la sécurité du pointeur global
         scope(const scope&) = delete;
         scope& operator=(const scope&) = delete;
+        log::entry& operator << (log::entry& e) { return e; }
+
     };
 
     struct file {
@@ -214,14 +217,11 @@ public:
 
 
     static log::scope  enter(std::source_location&& loc = std::source_location::current());
-
     static log::scope* current_scope();
 
 private:
     friend class log::scope;
-
     static log::scope* _current_scope;
-
     static log::scope _root_scope;
 };
 
