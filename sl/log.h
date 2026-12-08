@@ -34,7 +34,6 @@ public:
         eol     = 1,
         push    = 2,
         time    = 3,
-        head    = 4
     };
 
     log(std::string book_filename);
@@ -107,6 +106,7 @@ public:
     static log::entry interrupted;
     static log::entry aborted    ;
     static log::entry segfault   ;
+    static log::entry title      ;
     // -------------------------------------------------
 #pragma endregion log_channels
 
@@ -121,12 +121,11 @@ public:
         scope* _parent{nullptr};
         u8 _indentation_width{2};
         u8 _depth{0};  ///< 0 = root; beginning. -> indentation = depth * indentation_width;
-        std::source_location _location;
         std::string _title{};
         //std::vector<log::entry> _entries{}; -- For future use;
         bool dead = false;
 
-        scope(scope* parent_bloc_, std::string_view title_, std::source_location&& location_=std::source_location::current());
+        scope(scope* parent_bloc_, std::string_view title_);
         scope(scope&& other) noexcept {
             _parent = other._parent;
             _title = other._title;
@@ -136,7 +135,6 @@ public:
             // IMPORTANT : On met à jour le pointeur global vers 'this' (la nouvelle adresse)
             log::_current_scope = this;
         }
-        ~scope();
         scope& operator=(scope&& other) noexcept {
             if (this != &other) {
                 // On copie les données
@@ -146,17 +144,26 @@ public:
             return *this;
         }
         rem::code  indent(std::string& txt);
-
-        [[nodiscard]] std::string location() const;
-        scope& operator << (log::ctrl c);
-
+        std::string const& title() const;
         [[nodiscard]] std::string debug_details() const;
         // 3. Le Destructeur (Le point critique)
-
+        ~scope() {
+            // CRUCIAL : On ne doit mettre à jour le pointeur global
+            // QUE si cet objet est bien le scope actuel.
+            if (log::_current_scope == this) {
+                if (_parent) {
+                    log::_current_scope = _parent;
+                } else {
+                    log::_current_scope = &log::_root_scope;
+                }
+            }
+        }
 
         // Interdire la copie pour garantir la sécurité du pointeur global
         scope(const scope&) = delete;
         scope& operator=(const scope&) = delete;
+        log::entry& operator << (log::entry& e) { return e; }
+
     };
 
     struct file {
@@ -208,14 +215,14 @@ public:
     rem::code open(std::ios_base::openmode a_mode);
     rem::code close();
 
-    static log::scope  enter(std::string title_, std::source_location&& loc = std::source_location::current());
+
+    static log::scope  enter(std::source_location&& loc = std::source_location::current());
     static log::scope* current_scope();
 
 private:
     friend class log::scope;
     static log::scope* _current_scope;
     static log::scope _root_scope;
-
 };
 
 

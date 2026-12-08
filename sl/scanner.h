@@ -179,7 +179,7 @@ public:
     bool operator --();
     bool operator --(int);
 
-    [[nodiscard]] sl::string mark() const;
+    [[nodiscard]] std::pair<std::string,std::string>  mark() const;
 
     void               debug_out() const;
     void               push();
