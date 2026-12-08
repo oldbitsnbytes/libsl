@@ -267,7 +267,8 @@ std::string render(rem::Fn f);
 //std::string_view strip_gcc_function_name(std::string_view fnstr);
 
 std::string this_location(std::source_location&& loc = std::source_location::current());
-
+std::string location(std::source_location const& loc);
+std::string_view clean_pretty_function(std::string_view pretty);
 } // namespace rem
 
 

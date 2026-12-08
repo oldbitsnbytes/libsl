@@ -527,7 +527,7 @@ std::string render(const rem::channel C)
     return text;
 }
 
-static std::string_view clean_pretty_function(std::string_view pretty) {
+std::string_view clean_pretty_function(std::string_view pretty) {
     // 1. Retirer la liste des paramètres pour trouver la fin du nom de la fonction
     size_t paren = pretty.find('(');
     if (paren == std::string_view::npos) return pretty;
@@ -574,6 +574,32 @@ std::string this_location(std::source_location &&loc) {
     return *text;
 }
 
+/*!
+ * @brief Generates in-place std::source_location expression.
+ * @param loc
+ * @return std::string containing formatted text about the function signature(stripped long format), line number and column number.
+ */
+std::string location(std::source_location const &loc) {
+    sl::string text;
+    sl::string file_location = loc.file_name();
+
+    sl::string::token::list tokens{};
+    auto count = file_location.tokenize(tokens,false,"/");
+
+    if (count) {
+        auto [FileIcon, FileColors] = function_attributes(rem::Fn::File);
+        //text << " " <<  FileColors << FileIcon << *words.back();
+        // text << color::White<< "file:" << FileColors << FileIcon << std::format(" {:<20s}",*tokens.back()) << color::R;
+        text << color::White<< "file:" << FileColors << std::format(" {:<20s}",*tokens.back()) << color::R;
+    }
+
+    auto [LineIcon, LineColors] = function_attributes(rem::Fn::Line);
+    //text << color::R << ' ' << LineColors << LineIcon  << ' ' << std::format("{:<4d}",loc.line());
+    text << color::White << "Line #" << LineColors << std::format("{:<4d}",loc.line());
+    auto [FunctionIcon, FunctionColors] = function_attributes(rem::Fn::F);
+    text <<  " " << FunctionColors << FunctionIcon << color::White << ':' << FunctionColors << clean_pretty_function(loc.function_name()) << color::R;
+    return *text;
+}
 
 
 std::string render(rem::Fn C)

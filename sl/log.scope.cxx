@@ -5,7 +5,7 @@
 #include <sl/log.h>
 #include <sl/border_glyphes_set.h>
 
-log::scope::scope(scope* parent_bloc_, std::string_view title_): _parent(parent_bloc_), _title{title_}
+log::scope::scope(scope* parent_bloc_, std::string_view title_, std::source_location&& location_): _parent(parent_bloc_), _title{title_}, _location(std::move(location_))
 {
     if (_parent) {
         _depth = _parent->_depth + 1;
@@ -23,16 +23,54 @@ rem::code log::scope::indent(std::string &txt)
 }
 
 
-/*!
- * @brief Build the decorated text of the title.
- *
- * @note This version just returns the title string.
- * @return std::tring title.
- */
-std::string const & log::scope::title() const
-{
-    return _title;
+
+
+log::scope::~scope() {
+    // CRUCIAL : On ne doit mettre à jour le pointeur global
+    // QUE si cet objet est bien le scope actuel.
+    if (log::_current_scope == this) {
+        if (_parent) {
+            log::_current_scope = _parent;
+        } else {
+            log::_current_scope = &log::_root_scope;
+        }
+    }
 }
+
+
+/*!
+ * @brief Generates in-place std::source_location expression.
+ * @param loc
+ * @return std::string containing formatted text about the function signature(stripped long format), line number and column number.
+ */
+std::string log::scope::location() const {
+    sl::string text;
+    sl::string file_location = _location.file_name();
+
+    sl::string::token::list tokens{};
+    auto count = file_location.tokenize(tokens,false,"/");
+
+    if (count) {
+        auto [FileIcon, FileColors] = function_attributes(rem::Fn::File);
+        //text << " " <<  FileColors << FileIcon << *words.back();
+        // text << color::White<< "file:" << FileColors << FileIcon << std::format(" {:<20s}",*tokens.back()) << color::R;
+        text << color::White<< "file:" << FileColors << *tokens.back() << color::R;
+    }
+
+    auto [LineIcon, LineColors] = function_attributes(rem::Fn::Line);
+    //text << color::R << ' ' << LineColors << LineIcon  << ' ' << std::format("{:<4d}",loc.line());
+    text << color::White << " Line #" << LineColors << _location.line();
+    auto [FunctionIcon, FunctionColors] = function_attributes(rem::Fn::F);
+    text <<  " " << FunctionColors << FunctionIcon << color::White << ':' << FunctionColors << rem::clean_pretty_function(_location.function_name()) << color::R;
+    return *text;
+}
+
+log::scope & log::scope::operator<<(log::ctrl c)
+{
+    (void)location();
+    return *this;
+}
+
 
 std::string log::scope::debug_details() const
 {

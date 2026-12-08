@@ -143,6 +143,10 @@ log::entry & log::entry::operator<<(ctrl ctrl_) {
                 line_state = state::inputs;
                 break;
             }
+            case log::head:{
+                text << log::_current_scope->location();
+
+            }
             default: break;
         }
     //} else {
