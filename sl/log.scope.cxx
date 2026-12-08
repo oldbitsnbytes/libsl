@@ -18,10 +18,9 @@ rem::code log::scope::indent(std::string &txt)
 {
     if (!_depth)
         return rem::Rejected;
-    txt.insert(txt.begin(), _indentation_width, ' ');
+    txt.insert(txt.begin(), _depth*_indentation_width, ' ');
     return rem::Accepted;
 }
-
 
 
 
@@ -65,11 +64,6 @@ std::string log::scope::location() const {
     return *text;
 }
 
-log::scope & log::scope::operator<<(log::ctrl c)
-{
-    (void)location();
-    return *this;
-}
 
 
 std::string log::scope::debug_details() const

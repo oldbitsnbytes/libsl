@@ -139,9 +139,7 @@ scanner& scanner::operator=(const std::pair<const Integers::u8*, size_t>& u8str)
  */
 scanner::numbers::Result scanner::scan_num_expr()
 {
-    auto _ = log::enter("just testing log::scope");
-    // std::cout << "auto _ scope details:\n" <<  _.debug_details();
-    // std::cout << "current log scope: \n" << log::current_scope()->debug_details() << std::endl;
+    auto _ = log::enter("testing log::scope:");
     log::debug << "scanning numeric expression" << log::eol;
     if (scanner::numbers data(*this); !!data())
     {
@@ -447,8 +445,6 @@ std::pair<std::string,std::string> scanner::mark() const
     cc = cursor;
     while ((cc < end) && (*cc != '\n') && (*cc != '\r')) ++cc;
     line = {line_start, static_cast<size_t>(cc-line_start)};
-    auto _ = log::enter();
-    log::debug << "line '" << line << "'" << log::eol;
     long unsigned int len = static_cast<int>(cursor - line_start);
     if (len < 0) return {"",""};
     std::string spc;
@@ -509,7 +505,6 @@ bool scanner::has_text() const
 
 scanner::numbers::numbers(scanner::numbers const &rhs)
 {
-    auto _ = log::enter();
     segment = rhs.segment;
     num_value = rhs.num_value;
     Base = rhs.Base;
@@ -588,9 +583,6 @@ void scanner::numbers::scale_value()
  */
 scanner::numbers::numbers(scanner&_scanner):scanner_ptr(&_scanner)
 {
-    auto _ = log::enter();
-
-    std::cout << _.debug_details() << std::endl;
     log::debug << "state:" << log::eol;
     auto [l,s] = _scanner.mark();
     log::write << l << log::eol;
@@ -608,6 +600,7 @@ scanner::numbers::numbers(scanner&_scanner):scanner_ptr(&_scanner)
  */
 rem::code scanner::numbers::operator()()
 {
+    auto _  = log::enter("Performing scan :");
     if (cursor == end) return rem::Empty;
     if (!scan_base2() && !scan_base8() && !scan_base10() && !scan_base16()) return rem::Rejected;
 

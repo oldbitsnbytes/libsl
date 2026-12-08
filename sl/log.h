@@ -122,10 +122,11 @@ public:
         u8 _indentation_width{2};
         u8 _depth{0};  ///< 0 = root; beginning. -> indentation = depth * indentation_width;
         std::string _title{};
+        std::source_location _location{};
         //std::vector<log::entry> _entries{}; -- For future use;
         bool dead = false;
 
-        scope(scope* parent_bloc_, std::string_view title_);
+        scope(scope* parent_bloc_, std::string_view title_, std::source_location&& loc=std::source_location::current());
         scope(scope&& other) noexcept {
             _parent = other._parent;
             _title = other._title;
@@ -135,6 +136,7 @@ public:
             // IMPORTANT : On met à jour le pointeur global vers 'this' (la nouvelle adresse)
             log::_current_scope = this;
         }
+        [[nodiscard]] std::string location() const;
         scope& operator=(scope&& other) noexcept {
             if (this != &other) {
                 // On copie les données
@@ -144,20 +146,9 @@ public:
             return *this;
         }
         rem::code  indent(std::string& txt);
-        std::string const& title() const;
         [[nodiscard]] std::string debug_details() const;
         // 3. Le Destructeur (Le point critique)
-        ~scope() {
-            // CRUCIAL : On ne doit mettre à jour le pointeur global
-            // QUE si cet objet est bien le scope actuel.
-            if (log::_current_scope == this) {
-                if (_parent) {
-                    log::_current_scope = _parent;
-                } else {
-                    log::_current_scope = &log::_root_scope;
-                }
-            }
-        }
+        ~scope();
 
         // Interdire la copie pour garantir la sécurité du pointeur global
         scope(const scope&) = delete;
@@ -216,7 +207,7 @@ public:
     rem::code close();
 
 
-    static log::scope  enter(std::source_location&& loc = std::source_location::current());
+    static log::scope  enter(const std::string& ttl, std::source_location&& loc = std::source_location::current());
     static log::scope* current_scope();
 
 private:
