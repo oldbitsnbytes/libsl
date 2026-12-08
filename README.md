@@ -33,11 +33,17 @@ A C++ library for managing console-based text journals. It includes logging, obj
 The library is modular. Use the `playground/` directory as a reference for examples of how to initialize the log thread, manage objects, and perform scans.
 
 ## Changelog
-- Resolve merge conflicts using remote version
-- Refactor log system and update scanner
-- log::scope : tests d'exploration...
-- Update README with logging scope and threading details
-- Refine project description for clarity and conciseness
+- More fizes to log::scope, and some tests in scanner about log::scope (80fbb59)
+- docs: add changelog to README.md (8cd553f)
+- Resolve merge conflicts using remote version (1d595ff)
+- Refactor log system and update scanner (77cc9ed)
+- log::scope :  tests d'exploration... (4e0613e)
+- Update README with logging scope and threading details (f5b37a8)
+- Refine project description for clarity and conciseness (785e119)
+- Revise README for clarity and detail (24ffef3)
+- Fix some typos in log.h (76557f9)
+- Remove useless comments (edited on site) (b455991)
+
 
 ---
 *Open source FREE licences also apply to the code from the author (Serge Lussier).*
