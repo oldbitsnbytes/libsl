@@ -546,6 +546,19 @@ std::string_view clean_pretty_function(std::string_view pretty) {
     return function_with_args;
 }
 
+std::string strip_filename(std::string_view filename)
+{
+    sl::string text;
+    sl::string file_location = filename;
+    sl::string::token::list tokens{};
+    auto count = file_location.tokenize(tokens,false,"/");
+
+    if (count)
+        return *tokens.back();
+    return "";
+}
+
+
 /*!
  * @brief Generates in-place std::source_location expression.
  * @param loc

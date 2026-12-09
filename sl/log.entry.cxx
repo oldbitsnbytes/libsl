@@ -171,7 +171,8 @@ rem::code log::entry::stage()
         case state::head:
         {
             if (type != rem::Output ) {
-                text << rem::render(rem::Fn::Stamp) << color::White << "::" << rem::render(type);
+                ;//text << rem::render(rem::Fn::Stamp) << color::White << "::" << rem::render(type);
+                text << color::White << "::" << rem::render(type);
             }
             else {
                 text << rem::render(type) << "    ";

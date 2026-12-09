@@ -11,7 +11,8 @@ A C++ library for managing console-based text journals. It includes logging, obj
 - **Hierarchical Scoped Logging:** Log entries can be  grouped into scopes as indented lines (e.g., functions, loops) to trace execution flow
 - To start a new (inner) RAII scope:
 ```code 
-      auto _ = log::enter(); // For now the default "scope title" is the call to std::source_location : current.  
+      auto _ = log::enter("[sub-bloc's title]"); // As of  now the default "scope title" is composed by
+      //the title text + the call to std::source_location::current().  
 ```
 - RAII managed. log::scope::~scope() makes current scope global pointer to points back to the parent scope - root scope being the persistant root parent. 
 - **Thread-Safe Asynchronous I/O:** Logging operations are handled by a background thread to prevent blocking the main execution.
@@ -34,15 +35,12 @@ The library is modular. Use the `playground/` directory as a reference for examp
 
 ## Changelog
 - Update README.md with latest changelog (2de047f)
-- More fizes to log::scope, and some tests in scanner about log::scope (80fbb59)
+- More tests to log::scope, and also on scanner about log::scope (80fbb59)
 - docs: add changelog to README.md (8cd553f)
-- Resolve merge conflicts using remote version (1d595ff)
 - Refactor log system and update scanner (77cc9ed)
-- log::scope :  tests d'exploration... (4e0613e)
-- Update README with logging scope and threading details (f5b37a8)
+- Update this README
 - Refine project description for clarity and conciseness (785e119)
 - Revise README for clarity and detail (24ffef3)
-- Fix some typos in log.h (76557f9)
 
 
 ---

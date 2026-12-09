@@ -269,6 +269,7 @@ std::string render(rem::Fn f);
 std::string this_location(std::source_location&& loc = std::source_location::current());
 std::string location(std::source_location const& loc);
 std::string_view clean_pretty_function(std::string_view pretty);
+std::string strip_filename(std::string_view filename);
 } // namespace rem
 
 

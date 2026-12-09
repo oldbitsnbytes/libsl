@@ -43,6 +43,7 @@ rem::code playground::run()
 {
     playground play;
     play.start_log_thread();
+    auto _ = log::enter("Playground is set");
     log::message << "Starting log thread." << log::eol;
 
     auto* parent = new sl::object();
