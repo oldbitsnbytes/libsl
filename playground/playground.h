@@ -10,4 +10,6 @@ class playground{
 public:
     static rem::code run();
     static rem::code test_scan_number(std::string_view num_text);
+
+    static size_t merge_css_xterm256();
 };

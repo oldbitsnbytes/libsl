@@ -29,7 +29,7 @@ namespace sl
  *
  */
 
-std::vector<color::css_t> CSSColors = {
+std::vector<color::css_t> color::css_data = {
 {color::css::Black               ,"Black"               ,0x00,0x00,0x00},
 {color::css::Silver              ,"Silver"              ,0xC0,0xC0,0xC0},
 {color::css::Grey                ,"Grey"                ,0x80,0x80,0x80},
@@ -179,14 +179,11 @@ std::vector<color::css_t> CSSColors = {
 
 };
 
-color::css_t::List &color::css_t::CSSTable() { return CSSColors; }
-
-
 /*!
  *  https://www.ditig.com/publiTuxions/256-colors-cheat-sheet
  */
-std::vector<color::table> color::css_data = {
-    /*0   */ {color::Black,              "Black"                , 0x00, 0x00, 0x00},
+std::vector<color::table> color::xterm256_data = {
+    /*0   */ {.Index = color::Black,              .color_name = "Black"                , .R = 0x00, .G = 0x00, .B = 0x00},
     /*1   */ {color::Maroon,             "Maroon"               , 0x80, 0x00, 0x00},
     /*2   */ {color::Green,              "Green"                , 0x00, 0x80, 0x00},
     /*3   */ {color::Olive,              "Olive"                , 0x30, 0x50, 0x00},
@@ -500,14 +497,14 @@ std::string color::ansi::reset_bg() {
 
 
 color::value color::scan(const std::string &aColorName) {
-  for (const auto& color_data : color::css_data)
+  for (const auto& color_data : color::xterm256_data)
     if (color_data.color_name == aColorName)
       return color_data.Index;
   return color::Reset;
 }
 
 std::string color::name(color::value color_value) {
-  for (const auto &color_data : color::css_data)
+  for (const auto &color_data : color::xterm256_data)
     if (color_data.Index == color_value)
       return color_data.color_name;
   return "color::Reset";
@@ -515,7 +512,7 @@ std::string color::name(color::value color_value) {
 
 
 color::table color::query_data(color::value color_value) {
-  for (auto color_data : color::css_data)
+  for (auto color_data : color::xterm256_data)
     if (color_data.Index == color_value)
       return color_data;
   return {};

@@ -452,7 +452,6 @@ struct color
         int G = 0;
         int B = 0;
         using List = std::vector<css_t>;
-        static color::css_t::List& CSSTable();
         using Iterator = List::iterator;
         double DeltaE{8000.0L};
     };
@@ -493,8 +492,8 @@ struct color
         using Iterator = list::iterator;
     };
 
-
-    static std::vector<color::table> css_data;
+    static color::css_t::List css_data;
+    static std::vector<color::table> xterm256_data;
 
     struct ansi {
         enum class out_mode : int {
