@@ -199,7 +199,8 @@ double deltaE2000Strict(RGB c1, RGB c2, double kL = 1.0, double kC = 0.5, double
 
     return std::sqrt(termL * termL + termC * termC + termH * termH + RT * termC * termH);
 }
-int merge_css_xterm256_rgb() {
+
+static int merge_css_xterm256_rgb() {
 
     
     std::vector<color::css_t> assigned_color_css{};
@@ -210,29 +211,39 @@ int merge_css_xterm256_rgb() {
 
     std::vector<assigned_css> css_xterm256{};
     std::vector<color::table>& new_xterm256 = color::xterm256_data;
-    for (int x = 0; x < color::css_data.size(); ++x) {
-        auto& css = color::css_data[x];
-        for (int y = 0; y < color::xterm256_data.size(); ++y) {
-            auto& term = new_xterm256[y];
+
+    for (auto & css : color::css_data) {
+        int ix = 0;
+        for (auto& term : color::xterm256_data) {
             auto delta = deltaE2000Strict({static_cast<u8>(css.R),static_cast<u8>(css.G),static_cast<u8>(css.B)}, {static_cast<u8>(term.R),static_cast<u8>(term.G),static_cast<u8>(term.B)});
             if (delta <= 6) {
                 assigned_css col;
-                col.cs = css;
-                col.xterm256_index = y;
+                // col.cs = css;
+                // col.xterm256_index = ix++;
                 term.color_name = css.Name;
-                term.R = css.R;
-                term.G = css.G;
-                term.B = css.B;
                 css.DeltaE = delta;
-                assigned_color_css.push_back(css);
-                new_xterm256.push_back(term);
+                break;
             }
         }
     }
+    // (re-)generate colors_table.cxx
+    auto _ = log::enter("Merging the CSS table into the XTerm256 colors:");
+    for (auto & colr : color::xterm256_data) {
+        //{.Index = color::Black,              .color_name = "Black"                , .R = 0x00, .G = 0x00, .B = 0x00},
+        sl::string colname = "\"";
+        colname << colr.color_name << "\"";
+        std::string line = std::format("{{color::{:<20s}}},", colname);
+        log::write << line << log::eol;
+    }
+    for (auto & colr : color::xterm256_data) {
+        //{.Index = color::Black,              .color_name = "Black"                , .R = 0x00, .G = 0x00, .B = 0x00},
+        sl::string colname = "\"";
+        colname << colr.color_name << "\"";
+        std::string line = std::format("{{.Index = color::{:<20s}, .color_name = {:<20s}, .R = 0x{:<04x}, .G = 0x{:<04x}, .B = 0x{:<04x}}},", colr.color_name,colname,colr.R,colr.G,colr.B);
+        log::write << line << log::eol;
 
-
-
-    return deltaE2000Strict(c1, c2);
+    }
+    return new_xterm256.size();
 }
 
 
@@ -273,17 +284,6 @@ rem::code playground::test_scan_number(std::string_view num_text)
    return rem::Ready;
 }
 
-// size_t playground::merge_css_xterm256()
-// {
-//     for (auto x = 0; x < color::css_t::CSSTable().size(); x++) {
-//         auto css_color_data = color::css_t::CSSTable()[x];
-//         for (y = 0; y < 256; y++) {
-//             auto xterm_color_data = color::css_data[y];
-//
-//         }
-//     }
-// }
-
 
 rem::code playground::run()
 {
@@ -291,7 +291,7 @@ rem::code playground::run()
     play.start_log_thread();
     auto _ = log::enter("Playground is set");
     log::message << "Starting log thread." << log::eol;
-    log::info << "check LAB: " << checkLAB() << log::eol;
+    log::info << "check merge_css_xterm256(): " << merge_css_xterm256_rgb() << log::eol;
     auto* parent = new sl::object();
     auto* child = new sl::object(parent);
     std::cout << " Now testing scanner with 42.042" << std::endl;

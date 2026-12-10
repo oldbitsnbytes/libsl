@@ -413,7 +413,7 @@ struct color
         /*226 */ Yellow1,           //#ffff00	rgb(255,255,0)	hsl(60,100%,50%)
         /*227 */ LightGoldenRod1,   //#ffff5f	rgb(255,255,95)	hsl(60,100%,68%)
         /*228 */ Khaki1,            //#ffff87	rgb(255,255,135)	hsl(60,100%,76%)
-        /*229 */ Wheat1,            //#ffffaf	rgb(255,255,175)	hsl(60,100%,84%)
+        /*229 */ Wheat,            //#ffffaf	rgb(255,255,175)	hsl(60,100%,84%)
         /*230 */ CornSilk1,         //#ffffd7	rgb(255,255,215)	hsl(60,100%,92%)
         /*231 */ Grey100,           //#ffffff	rgb(255,255,255)	hsl(0,0%,100%)
         /*232 */ Grey3,             //#080808	rgb(8,8,8)	hsl(0,0%,3%)

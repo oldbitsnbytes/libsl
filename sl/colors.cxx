@@ -412,7 +412,7 @@ std::vector<color::table> color::xterm256_data = {
     /*226 */ {color::Yellow1,            "Yellow1"              , 0xff, 0xff, 0x00},
     /*227 */ {color::LightGoldenRod1,    "LightGoldenRod1"      , 0xff, 0xff, 0x5f},
     /*228 */ {color::Khaki1,             "Khaki1"               , 0xff, 0xff, 0x87},
-    /*229 */ {color::Wheat1,             "Wheat1"               , 0xff, 0xff, 0xaf},
+    /*229 */ {color::Wheat,             "Wheat"                 , 0xf5, 0xbe, 0xd3},
     /*230 */ {color::CornSilk1,          "CornSilk1"            , 0xff, 0xff, 0xd7},
     /*231 */ {color::Grey100,            "Grey100"              , 0xff, 0xff, 0xff},
     /*232 */ {color::Grey3,              "Grey3"                , 0x08, 0x08, 0x08},
