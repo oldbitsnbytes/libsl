@@ -361,7 +361,7 @@ std::map<rem::code, std::pair<sl::grapheme::value, color::pair>> codes_database=
     {rem::code::NotExist  ,      {sl::grapheme::circle_x ,          {.Fg = color::White             ,.Bg = color::R }}},
     {rem::code::Exist     ,      {sl::grapheme::star5 ,          {.Fg = color::White             ,.Bg = color::R }}},
     {rem::code::Unexpected,      {sl::grapheme::flag ,           {.Fg = color::Yellow            ,.Bg = color::R }}},
-    {rem::code::Expected  ,      {sl::grapheme::Tux ,          {.Fg = color::White             ,.Bg = color::R }}},
+    {rem::code::Expected  ,      {sl::grapheme::Tux ,            {.Fg = color::White             ,.Bg = color::R }}},
     {rem::code::Blocked   ,      {sl::grapheme::unauth ,         {.Fg = color::IndianRed3        ,.Bg = color::R }}},
     {rem::code::Locked    ,      {sl::grapheme::err3 ,           {.Fg = color::White             ,.Bg = color::R }}},
     {rem::code::Overflow  ,      {sl::grapheme::dead_head,       {.Fg = color::Red4              ,.Bg = color::R }}},

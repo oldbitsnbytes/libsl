@@ -291,11 +291,13 @@ rem::code playground::run()
     play.start_log_thread();
     auto _ = log::enter("Playground is set");
     log::message << "Starting log thread." << log::eol;
-    log::info << "check merge_css_xterm256(): " << merge_css_xterm256_rgb() << log::eol;
+    //log::info << "check merge_css_xterm256(): " << merge_css_xterm256_rgb() << log::eol;
+    log::info << "Create parent-child object:" << log::eol;
     auto* parent = new sl::object();
     auto* child = new sl::object(parent);
     std::cout << " Now testing scanner with 42.042" << std::endl;
     std::cerr << playground::test_scan_number("42.042") << std::endl;
+    log::info << "Deleting parent object:" << log::eol;
     delete parent;
     play.end_log_thread();
     return rem::Ready;

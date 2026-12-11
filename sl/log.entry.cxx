@@ -123,7 +123,7 @@ log::entry & log::entry::operator<<(ctrl ctrl_) {
                 text.clear();
                 line_state = state::inputs;
                 break;
-            case log::end:
+            case log::endl:
                 line_state = state::head;
                 log::out_file->push(*text);
                 text.clear();
@@ -169,17 +169,9 @@ rem::code log::entry::stage()
 {
     switch (line_state) {
         case state::head:
-        {
-            if (type != rem::Output ) {
-                ;//text << rem::render(rem::Fn::Stamp) << color::White << "::" << rem::render(type);
-                text << color::White << "::" << rem::render(type);
-            }
-            else {
-                text << rem::render(type) << "    ";
-            }
+            text << rem::render(type);
             line_state = state::inputs;
             break;
-        }
         default:break;
     }
     return rem::Done;

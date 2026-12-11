@@ -30,7 +30,7 @@ public:
 
     enum ctrl : Integers::u8
     {
-        end     = 0,
+        endl     = 0,
         eol     = 1,
         push    = 2,
         time    = 3,

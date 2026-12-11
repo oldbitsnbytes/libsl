@@ -7,8 +7,8 @@
 namespace sl {
 object::~object()
 {
-    // std::cout << rem::this_location() << std::endl;
-    // std::cout << "destructor->[" << _id << "]" << std::endl;
+    auto _ = log::enter("Delete ");// std::cout << rem::this_location() << std::endl;
+    log::info << "destructor->[" << _id << "]" << log::endl;
     for (auto *c:_children) { delete c; }
 }
 
