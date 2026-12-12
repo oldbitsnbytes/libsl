@@ -87,8 +87,8 @@ public:
         template<typename T> entry& operator << (const T& v) { stage(); text << v; return *this; }
     };
 
-#pragma region book_channels
-    // book 'channels' - outputs book::ent instances
+#pragma region log_channels
+    // log::entry 'channels' - outputs log::entry instances
     // Grâce á la recherche google ( possiblement l'IA ) à-propos de std::endl, je me suis rendu compte que  je pouvais
     // faire semblabe ici aussi et que ça économise grandement en cpu en pré-instantiant les channels d'entrés globales statiques au lieu de
     // re-créer-détruire systématiquement des log::entry en fou á chaque invocation!
