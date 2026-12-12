@@ -523,7 +523,7 @@ std::string render(const rem::channel C)
     //     text += ' ';
 
     text += rem::to_string(C);
-    text += "\x1b[39m ";
+    text += "\x1b[39m";
     return text;
 }
 

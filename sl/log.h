@@ -83,6 +83,7 @@ public:
         entry& operator<<(color::value col);
         entry& operator<<(color::pair colors);
         entry& operator<<(double v) { stage(); text << v; return *this; }
+        entry& start_entry();
         template<typename T> entry& operator << (const T& v) { stage(); text << v; return *this; }
     };
 
@@ -117,7 +118,7 @@ public:
  */
 
     struct scope {
-        friend class log;
+        //friend class log;
         scope* _parent{nullptr};
         u8 _indentation_width{2};
         u8 _depth{0};  ///< 0 = root; beginning. -> indentation = depth * indentation_width;

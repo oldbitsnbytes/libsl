@@ -17,7 +17,7 @@ log::entry::~entry() {
 void log::entry::reset() {
     text.clear();
     line_state = state::head;
-    stage();
+
 }
 
 /*!
@@ -30,7 +30,7 @@ log::entry & log::entry::operator<<(std::string str_) {
     // On vérifie si le verrou a été obtenu avec succès
     //if (lock.owns_lock()) {
         //..
-        stage();
+        
         text << str_;
         //...
     //} else {
@@ -46,7 +46,7 @@ log::entry&  log::entry::operator<<(sl::string str_) {
     // On vérifie si le verrou a été obtenu avec succès
     //if (lock.owns_lock()) {
         //...
-        stage();
+        
         text << *str_;
         //...
     //} else {
@@ -60,7 +60,7 @@ log::entry & log::entry::operator<<(const char *str_) {
     // On vérifie si le verrou a été obtenu avec succès
     //if (lock.owns_lock()) {
         //...
-        stage();
+        
         text << str_;
     //} else {
     //    std::cout << "log::ent::operator<<(log::ctrl) : [" << rem::Rejected << "] - !lock.owns_lock(). thread id : " << std::this_thread::get_id() <<  std::endl;
@@ -71,7 +71,7 @@ log::entry & log::entry::operator<<(const char *str_) {
 
 log::entry & log::entry::operator<<(rem::channel type_) {
     //if (type_ == rem::channel::None || type_ == rem::channel::Output) return *this;
-    stage();
+    
     text << std::format(":<16", rem::render(type_));
     return *this;
 }
@@ -80,7 +80,7 @@ log::entry & log::entry::operator<<(rem::code code_) {
     //std::unique_lock<std::mutex> lock(log::ent::ent_mtx);
     // On vérifie si le verrou a été obtenu avec succès
     //if (lock.owns_lock()) {
-    stage();
+    
     auto [g,col] = rem::return_code_attributes(code_);
     text << color::White << '<' << color::ansi::pair(col) << sl::grapheme::db[g] << ' ' << rem::to_string(code_) << color::White << '>' << color::R;
     //}else {
@@ -106,7 +106,7 @@ log::entry & log::entry::operator<<(rem::code code_) {
 log::entry & log::entry::operator<<(rem::Action A_) {
     std::unique_lock<std::mutex> lock(log::entry::ent_mtx);
     // On vérifie si le verrou a été obtenu avec succès
-    stage();
+    
     if (lock.owns_lock()) {
         text << '['<< rem::to_string(A_) << ']';
     }
@@ -119,19 +119,11 @@ log::entry & log::entry::operator<<(ctrl ctrl_) {
     //if (lock.owns_lock()) {
         switch (ctrl_) {
             case log::eol:
-                log::out_file->push(*text);
-                text.clear();
-                line_state = state::inputs;
-                break;
             case log::endl:
-                line_state = state::head;
-                log::out_file->push(*text);
-                text.clear();
-                break;
             case log::push:
                 log::out_file->push(*text);
                 text.clear();
-                line_state = state::inputs;
+                start_entry();
                 break;
             case::log::time: {
                 auto [g,col] = rem::function_attributes(rem::Fn::Stamp);
@@ -146,36 +138,35 @@ log::entry & log::entry::operator<<(ctrl ctrl_) {
 
             default: break;
         }
-    //} else {
-    //    std::cout << "log::ent::operator<<(log::ctrl) : [" << rem::Rejected << "] - !lock.owns_lock(). thread id : " << std::this_thread::get_id() <<  std::endl;
-    //}
+
     return *this;
 }
 
 log::entry & log::entry::operator<<(color::value col) {
 
-    stage();
+    
     text << color::ansi::fg(col);
     return *this;
 }
 
 log::entry & log::entry::operator<<(color::pair colors) {
-    stage();
+    
     text << color::ansi::pair(colors);
     return *this;
 }
 
-rem::code log::entry::stage()
+
+/*!
+ * Internal call when 'text' is empty, to fill header data
+ * @return ref to self
+ */
+log::entry & log::entry::start_entry()
 {
-    switch (line_state) {
-        case state::head:
-            text << rem::render(type);
-            line_state = state::inputs;
-            break;
-        default:break;
-    }
-    return rem::Done;
+    if (this == &log::write) return *this;
+    text << color::White <<'[' << rem::render(type) << color::White << "] ";
+    return *this;
 }
+
 
 
 // book channels instantiation:
