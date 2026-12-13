@@ -39,6 +39,8 @@ The library is modular. Use the `playground/` directory as a reference for examp
 - docs: add changelog to README.md (8cd553f)
 - Refactor log system and update scanner (77cc9ed)
 - Update this README
+- 62355d6 - Updating README with some show offs status
+- 2e935ef - update et ajout de l'extrait de la conversation avec opencode : qwen3-8b dans le dossier docs
 - Refine project description for clarity and conciseness (785e119)
 - Revise README for clarity and detail (24ffef3)
 
