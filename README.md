@@ -73,5 +73,22 @@ log::file::close filesystem @08:09:49.260 : [👍 Ok].
 
 ```
 ---
+Todo
+- Handling system's signals:
+- segv
+- abort
+- interrupted (user)
+- hup
+- terminate
+- quit
+- whinch
+- Threads: race condition protection
+- RAII Rigor
+  (Below is in french; I will update translation later. ) :
+  ✅ Format à intégrer
+- Indentation des listes (  -  pour les sous-éléments)
+- Espacement entre les sections (ligne vide après le code bloc)
+- Conformité avec le style actuel du fichier (ex. : --- comme séparateur)
+---
 *Open source FREE licences also apply to the code from the author (Serge Lussier).*
 *Note: Code not authored by Serge Lussier is marked with a notice and a link; Also noted when modified and adapted*
