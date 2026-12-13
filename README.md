@@ -42,7 +42,34 @@ The library is modular. Use the `playground/` directory as a reference for examp
 - Refine project description for clarity and conciseness (785e119)
 - Revise README for clarity and detail (24ffef3)
 
+## Some outputs from the atual status and test playground results
+```
+[Info] file: playground.cxx      Line #253  ⨍:playground::start_log_thread()
+Started logbook thread.
+  [08:09:48.763] File: playground.cxx| Line #292| Function: playground::run()
+  Playground is set
+  Starting log thread.
+  [Info] Create parent-child object:
+    [08:09:48.763] File: scanner.cxx| Line #142| Function: sl::lang::scanner::scan_num_expr()
+    testing log::scope:
+    scanning numeric expression
+    [Debug] state:
+    42.042
+    
+      [08:09:48.763] File: scanner.cxx| Line #603| Function: sl::lang::scanner::numbers::operator()
+      Performing scan :
+    [Debug] sync'ing
+  [Info] Deleting parent object:
+    [08:09:48.763] File: object.cxx| Line #10| Function: sl::object::~object()
+    Delete 
+    [Info] destructor->[anon]
+      [08:09:48.763] File: object.cxx| Line #10| Function: sl::object::~object()
+      Delete 
+      [Info] destructor->[anon]
+  [Info] file: playground.cxx      Line #260  ⨍:playground::end_log_thread()
+log::file::close filesystem @08:09:49.260 : [👍 Ok].
 
+```
 ---
 *Open source FREE licences also apply to the code from the author (Serge Lussier).*
 *Note: Code not authored by Serge Lussier is marked with a notice and a link; Also noted when modified and adapted*
