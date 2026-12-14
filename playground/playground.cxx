@@ -300,7 +300,7 @@ rem::code playground::run()
     log::info << "Deleting parent object:" << log::eol;
     delete parent;
     play.end_log_thread();
-    return rem::Ready;
+    return rem::Success;
 }
 
 

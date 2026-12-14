@@ -731,4 +731,10 @@
         .desc="debug_line",
         .value="",
         .width = 1,
+    },
+    {
+        .name="shining_star",
+        .desc="shining_star",
+        .value= "🌟",
+        .width = 2,
     }

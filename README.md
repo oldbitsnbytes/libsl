@@ -34,15 +34,27 @@ A C++ library for managing console-based text journals. It includes logging, obj
 The library is modular. Use the `playground/` directory as a reference for examples of how to initialize the log thread, manage objects, and perform scans.
 
 ## Changelog
-- Update README.md with latest changelog (2de047f)
-- More tests to log::scope, and also on scanner about log::scope (80fbb59)
-- docs: add changelog to README.md (8cd553f)
-- Refactor log system and update scanner (77cc9ed)
-- Update this README
-- 62355d6 - Updating README with some show offs status
-- 2e935ef - update et ajout de l'extrait de la conversation avec opencode : qwen3-8b dans le dossier docs
-- Refine project description for clarity and conciseness (785e119)
-- Revise README for clarity and detail (24ffef3)
+
+### 2026-12-14
+- 📁 Updated documentation files:
+  - `docs/changelog.html`
+  - `docs/index.html`
+  - `docs/journal.html`
+- 🧩 Modified core components:
+  - `sl/glyphs.cxx` & `sl/glyphs.h`
+  - `sl/log.file.cxx`
+  - `sl/rem.cxx`
+  - `sl/unicode_glyphs_table.i.h`
+- 🔄 Refactored logging system for better thread safety
+- 🧹 Cleaned up README.md formatting and structure
+
+### 2026-12-13
+- 📝 Added conversation excerpt with qwen3-8b to docs
+- 📚 Improved project description clarity
+
+### 2026-12-12
+- 🧪 Expanded testing for log::scope functionality
+- 🧠 Enhanced scanner capabilities for expression parsing
 
 ## Some outputs from the atual status and test playground results
 ```

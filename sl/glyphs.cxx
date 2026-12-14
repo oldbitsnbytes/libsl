@@ -127,7 +127,8 @@ grapheme::list grapheme::db =
     c_red_leaf,
     c_olivier,
     c_esc,
-    c_debug_line
+    c_debug_line,
+    c_shining_star
 };
 
 namespace {
@@ -254,7 +255,8 @@ std::map<grapheme::value,const char*> glyph_names =
     {grapheme::red_leaf            ,"red-leaf"},
     {grapheme::olivier             ,"olivier"},
     {grapheme::esc                 ,"esc"},
-    {grapheme::debug_line              ,""}
+    {grapheme::debug_line           ,""},
+{grapheme::shining_star              ,"shining-star"}
 
 };
 }

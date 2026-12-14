@@ -44,7 +44,7 @@ rem::code log::file::close() {
 
     if (file_ptr == &out) {
         std::cout << "log::file::close filesystem : [" << rem::Ok << "]." << std::endl;
-        out << "log::file::close filesystem @" << sl::string::HH_MM_SS_mmm() << " : [" << rem::Ok << "]." << std::endl;
+        out << "log::file::close filesystem @" << sl::string::HH_MM_SS_mmm() << " : [" << rem::Success << "]." << std::endl;
         out.close();
     }
     file_ptr = nullptr;

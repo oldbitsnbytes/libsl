@@ -346,7 +346,7 @@ namespace {
 std::map<rem::code, std::pair<sl::grapheme::value, color::pair>> codes_database={
     {rem::code::Ok,              {sl::grapheme::thumb_up,        {.Fg = color::Lime              ,.Bg = color::R }}},
     {rem::code::Accepted,        {sl::grapheme::thumb_up,        {.Fg = color::Lime              ,.Bg = color::R }}},
-    {rem::code::Success,         {sl::grapheme::success,         {.Fg = color::DarkGreen         ,.Bg = color::R }}},
+    {rem::code::Success,         {sl::grapheme::shining_star,    {.Fg = color::Yellow            ,.Bg = color::R }}},
     {rem::code::Rejected,        {sl::grapheme::stop,            {.Fg = color::HotPink4          ,.Bg = color::R }}},
     {rem::code::Failed,          {sl::grapheme::poop,            {.Fg = color::DarkGoldenRod     ,.Bg = color::R }}},
     {rem::code::Empty,           {sl::grapheme::arrow_right,     {.Fg = color::LightCoreateGrey  ,.Bg = color::R }}},

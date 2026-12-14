@@ -144,6 +144,7 @@ struct  grapheme
     static constexpr value_type c_olivier               = "∫"; //
     static constexpr value_type c_esc                   = "󱊷"; // ESC
     static constexpr value_type c_debug_line            = "";
+    static constexpr value_type c_shining_star          = "🌟";
 
 
 
@@ -269,6 +270,7 @@ struct  grapheme
     static constexpr value olivier              = 119;
     static constexpr value esc                  = 120;
     static constexpr value debug_line           = 121;
+    static constexpr value shining_star         = 122;
 
 
     static grapheme::list db;
