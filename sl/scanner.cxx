@@ -239,13 +239,13 @@ std::pair<rem::code, std::string_view> scanner::scan(const std::function<rem::co
     {
         if(auto R = scan_function(*this); !R)
         {
-            // book::status << rem::this_location() << R << book::eol;
+            // log::status << rem::this_location() << R << log::eol;
             return {R,{}};
         }
     }
     else
     {
-        // book::error << "scanner function cannot be null." << book::eol;
+        // log::error << "scanner function cannot be null." << log::eol;
         return {rem::NullPtr, {}};
     }
 
@@ -464,12 +464,12 @@ std::pair<std::string,std::string> scanner::mark() const
  */
 void scanner::debug_out() const
 {
-    // auto log = book::debug;
-    // log << "--------------------------------------" << book::eol;
-    // log << "  line  : " << location_data.line << book::eol;
-    // log << "  column: " << location_data.column << book::eol;
-    // log << "  offset: " << location_data.offset << book::eol;
-    // log << "--------------------------------------" << book::eol << mark() << book::eol;
+    // auto log = log::debug;
+    // log << "--------------------------------------" << log::eol;
+    // log << "  line  : " << location_data.line << log::eol;
+    // log << "  column: " << location_data.column << log::eol;
+    // log << "  offset: " << location_data.offset << log::eol;
+    // log << "--------------------------------------" << log::eol << mark() << log::eol;
 }
 
 
@@ -858,11 +858,11 @@ rem::code scanner::numbers::scan_base16()
 
 std::pair<rem::code, sl::string::location<std::string_view>> scanner::scan_seq(std::string_view seq)
 {
-    // book::debug << "scan_seq: '" << color::Yellow << seq << color::Reset << "'" << book::eol << "length :"  << color::Yellow << (int)seq.length() << color::R << book::end;
+    // log::debug << "scan_seq: '" << color::Yellow << seq << color::Reset << "'" << log::eol << "length :"  << color::Yellow << (int)seq.length() << color::R << log::end;
     auto a = cursor;
     auto b = a + seq.length();
     auto loc = location_data;
-    // book::write << "cursor " << color::Yellow << cursor << color::Reset << color::R << book::end;
+    // log::write << "cursor " << color::Yellow << cursor << color::Reset << color::R << log::end;
 
     if(b > end) return {rem::Rejected, {}};
     if(std::equal(a, b, seq.begin()))

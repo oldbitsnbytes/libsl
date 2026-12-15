@@ -99,4 +99,4 @@ add_custom_command(
     COMMAND rm -vrf ${CMAKE_INSTALL_PREFIX}/include/${PROJECT_NAME} ${CMAKE_INSTALL_PREFIX}/lib/lib${PROJECT_NAME}* || echo "Nothing in install_manifest.txt to be uninstalled!"
 )
 
-add_subdirectory(playground)
+#add_subdirectory(playground)
