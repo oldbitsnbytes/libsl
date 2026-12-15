@@ -61,7 +61,6 @@ public:
 
         rem::code code{};
         rem::channel type{};
-        rem::code stage();
         sl::string text{};
         entry() = default;
         entry(rem::channel type_);
@@ -82,9 +81,9 @@ public:
         entry& operator<<(ctrl ctrl_);
         entry& operator<<(color::value col);
         entry& operator<<(color::pair colors);
-        entry& operator<<(double v) { stage(); text << v; return *this; }
+        entry& operator<<(double v) {  text << v; return *this; }
         entry& start_entry();
-        template<typename T> entry& operator << (const T& v) { stage(); text << v; return *this; }
+        template<typename T> entry& operator << (const T& v) {  text << v; return *this; }
     };
 
 #pragma region log_channels

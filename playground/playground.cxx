@@ -267,20 +267,21 @@ rem::code playground::test_scan_number(std::string_view num_text)
 {
     sl::lang::scanner scanner;
     scanner = num_text;
+    auto _ = log::enter("Test scan numeric expression literal:");
     auto result = scanner.scan_num_expr();
     if (!result.first) {
-        std::cerr << result.first << std::endl;
+        log::error << result.first << log::eol;
         auto id = scanner.scan_identifier();
-        std::cerr << id.first << std::endl;
+        log::write << id.first << log::eol;
         if (!id.first) {
-            std::cerr << id.first << std::endl;
+            log::write << id.first << log::eol;
             return id.first;
         }
-        std::cout << "scanned '" << id.second << "'" << std::endl;
+        log::info << "scanned '" << id.second << "'"  << log::eol;
     }
     // number test is  valid:
     auto n = result.second;
-    std::cerr <<  "scanned: [" << n.value<float>() <<"]:" << sl::lang::component::type_name(n.value_type) << " -> "<< result.first  <<  ";" << std::endl;
+    log::status <<  "scanned: [" << color::Yellow << n.value<float>() << color::R <<"]:" << sl::lang::component::type_name(n.value_type) << " -> "<< result.first  <<  ";" << log::eol;
    return rem::Ready;
 }
 
