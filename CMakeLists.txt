@@ -32,6 +32,7 @@ set(HEADERS
 
 
 add_library(${PROJECT_NAME}
+    SHARED
     ${HEADERS}
     ${SRC_PREFIX}/colors.cxx
     ${SRC_PREFIX}/glyphs.cxx
