@@ -602,7 +602,7 @@ rem::code scanner::numbers::operator()()
 {
     auto _  = log::enter("Performing scan :");
     if (cursor == end) return rem::Empty;
-    if (!scan_base2() && !scan_base8() && !scan_base10() && !scan_base16()) return rem::Rejected;
+    if (!scan_base16() && !scan_base2() && !scan_base8() && !scan_base10()) return rem::Rejected;
 
     return rem::Accepted;
 }
