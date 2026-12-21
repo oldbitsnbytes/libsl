@@ -93,6 +93,7 @@ enum class mnemonic : Integers::u8 {
     op_comparison,
     op_leftshift,
     op_radical,
+    op_sqrt,
     op_exponent,
     op_rshift,
     op_decr,
@@ -217,6 +218,8 @@ constexpr auto kw_null          = "null";
 constexpr auto op_left_shift    = "<<";
 constexpr auto op_comparison    = "<=>";
 constexpr auto op_radical       = "^/";
+constexpr auto op_sqrt          = "sqrt";
+constexpr auto op_sqrt_symbol   = "√";
 constexpr auto op_exponent      = "^";
 constexpr auto op_right_shift   = ">>";
 constexpr auto op_dec           = "--";

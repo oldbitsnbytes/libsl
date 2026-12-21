@@ -167,6 +167,32 @@ std::pair<rem::code, std::string_view> scanner::scan_sym() const
 }
 
 
+std::pair<rem::code, std::string_view> scanner::scan_utf8_symbol() const
+{
+    if (cursor == end) return {rem::Rejected, {}};
+
+    const auto first = static_cast<unsigned char>(*cursor);
+    // ASCII characters are not multi-byte UTF-8 symbols.
+    if ((first & 0x80) == 0) return {rem::Rejected, {}};
+
+    std::size_t length = 0;
+    if ((first & 0xE0) == 0xC0) length = 2;
+    else if ((first & 0xF0) == 0xE0) length = 3;
+    else if ((first & 0xF8) == 0xF0) length = 4;
+    else return {rem::Rejected, {}};
+
+    if (static_cast<std::size_t>(end - cursor) < length)
+        return {rem::Rejected, {}};
+
+    for (std::size_t i = 1; i < length; ++i)
+    {
+        if ((static_cast<unsigned char>(cursor[i]) & 0xC0) != 0x80)
+            return {rem::Rejected, {}};
+    }
+
+    return {rem::Ready, std::string_view(cursor, length)};
+}
+
 /**
  * Scans for a literal string enclosed in single or double quotes at the current Cursor position.
  * Detects whether the input starts with a valid quote character and attempts to loTuxe the closing

@@ -69,6 +69,7 @@ std::map<sl::lang::mnemonic,std::string_view> mnemonic_dictionary = {
     {mnemonic::op_comparison,     "comparison"},
     {mnemonic::op_leftshift,      "leftshift"},
     {mnemonic::op_radical,        "radical"},
+    {mnemonic::op_sqrt,           "sqrt"},
     {mnemonic::op_exponent,       "exponent"},
     {mnemonic::op_rshift,         "rshift"},
     {mnemonic::op_decr,           "decr"},

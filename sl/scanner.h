@@ -157,6 +157,7 @@ public:
 
     numbers::Result                 scan_num_expr();
     [[nodiscard]] std::pair<rem::code, std::string_view> scan_sym() const;
+    [[nodiscard]] std::pair<rem::code, std::string_view> scan_utf8_symbol() const;
     [[nodiscard]] std::pair<rem::code, std::string_view> scan_literal() const;
     [[nodiscard]] std::pair<rem::code, std::string_view> scan_identifier() const;
     [[nodiscard]] std::pair<rem::code, sl::string::location<>> scan_seq(std::string_view seq);
