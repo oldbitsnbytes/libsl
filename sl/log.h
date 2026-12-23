@@ -66,7 +66,7 @@ public:
         entry(rem::channel type_);
         entry(const log::entry& e)=default;
         entry(log::entry&&) noexcept = default;
-        entry& operator=(const log::entry& e){ code = e.code; type = e.type; return *this;};
+        entry& operator=(const log::entry& e){ code = e.code; type = e.type; text = e.text; line_state = e.line_state; return *this;};
         entry& operator=(log::entry&&) noexcept = default;
         ~entry();
         void reset();
