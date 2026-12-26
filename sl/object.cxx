@@ -4,37 +4,46 @@
 
 #include <sl/object.h>
 #include <sl/log.h>
+#include <algorithm>
+#include <utility>
+
 namespace sl {
+
 object::~object()
 {
-    auto _ = log::enter("Delete ");// std::cout << rem::this_location() << std::endl;
+    auto _ = log::enter("Delete");
     log::info << "destructor->[" << _id << "]" << log::endl;
-    for (auto *c:_children) { delete c; }
-}
 
-
-object::object(object *parent_object):_parent(parent_object)
-{
-    // std::cout << rem::this_location() << std::endl;
     if (_parent) {
-        _parent->_children.push_back(this);
-        _pos = --_parent->_children.end();
+        detach();
+    }
+
+    // Move the children out first so a child destructor cannot mutate the list
+    // while we are iterating over it.
+    auto children = std::move(_children);
+    _children.clear();
+    for (auto* child : children) {
+        if (!child) {
+            continue;
+        }
+        child->_parent = nullptr;
+        delete child;
     }
 }
 
-object::object(object *parent_object, std::string name):_parent(parent_object), _id(std::move(name))
+object::object(object* parent_object) : _parent(parent_object)
 {
-    // std::cout << rem::this_location() << std::endl;
-    // std::cout << "constructor->[" << _id << "]" << std::endl;
     if (_parent) {
         _parent->_children.push_back(this);
-        _pos = --_parent->_children.end();
-        // std::cout << "parent id:[" << _parent->_id << "]" << std::endl;
-        //return;
     }
-    // std::cout << id() << " has no parent." << std::endl;
 }
 
+object::object(object* parent_object, std::string name) : _parent(parent_object), _id(std::move(name))
+{
+    if (_parent) {
+        _parent->_children.push_back(this);
+    }
+}
 
 std::string object::serialize()
 {
@@ -43,48 +52,87 @@ std::string object::serialize()
 
 object* object::next()
 {
-    if (!_parent)
+    if (!_parent) {
         return nullptr;
+    }
 
-    if ( _pos == _parent->_children.end() ) { return nullptr; }
-    auto i = _pos;
-    ++i;
-    return *i;
+    auto& siblings = _parent->_children;
+    auto it = std::find(siblings.begin(), siblings.end(), this);
+    if (it == siblings.end()) {
+        return nullptr;
+    }
+    ++it;
+    return it == siblings.end() ? nullptr : *it;
 }
 
 object* object::previous()
 {
-    if (!_parent)
+    if (!_parent) {
         return nullptr;
+    }
 
-    if ( _pos == parent()->_children.end() ) { return nullptr; }
-    auto i = _pos;
-    --i;
-    return *i;
+    auto& siblings = _parent->_children;
+    auto it = std::find(siblings.begin(), siblings.end(), this);
+    if (it == siblings.end() || it == siblings.begin()) {
+        return nullptr;
+    }
+    --it;
+    return *it;
 }
 
-//
 rem::code object::detach()
 {
-    if (!_parent)
-        return rem::Rejected;
+    if (!_parent) {
+        return rem::code::Rejected;
+    }
 
-    if ( _pos == _parent->_children.end() )
-        _pos = locate();
-    if (_pos != _parent->_children.end())
-        _parent->_children.erase(_pos);
-    _pos = {};
+    auto* old_parent = _parent;
+    auto& siblings = old_parent->_children;
+    const auto it = std::find(siblings.begin(), siblings.end(), this);
+    if (it == siblings.end()) {
+        _parent = nullptr;
+        return rem::code::Rejected;
+    }
+
+    siblings.erase(it);
     _parent = nullptr;
-    //...
-    return rem::Accepted;
+    return rem::code::Accepted;
 }
-
 
 object::iterator object::locate()
 {
-    return std::find(_children.begin(), _children.end(), this);
-    //    return std::ranges::find(_children, this); >> c++23 ?
+    if (!_parent) {
+        return {};
+    }
+    return std::find(_parent->_children.begin(), _parent->_children.end(), this);
 }
 
+rem::code object::attach(object* new_parent)
+{
+    if (new_parent == _parent) {
+        return _parent ? rem::code::Ok : rem::code::Rejected;
+    }
 
-} // namespace sl;
+    // Reject cycles: the new parent must not be this object or one of its descendants.
+    for (const object* ancestor = new_parent; ancestor; ancestor = ancestor->_parent) {
+        if (ancestor == this) {
+            return rem::code::Rejected;
+        }
+    }
+
+    if (_parent) {
+        auto& siblings = _parent->_children;
+        const auto it = std::find(siblings.begin(), siblings.end(), this);
+        if (it != siblings.end()) {
+            siblings.erase(it);
+        }
+    }
+
+    _parent = new_parent;
+    if (_parent) {
+        _parent->_children.push_back(this);
+    }
+    return rem::code::Accepted;
+}
+
+} // namespace sl

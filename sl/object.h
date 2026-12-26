@@ -14,10 +14,14 @@
 //   make it to restricted private license.
 ////////////////////////////////////////////////////////////////////////////////////////////
 //------------------------------------------------------------------------------------------
-#include <sl/rem.h>
-
-
 #pragma once
+
+#include <sl/exports.h>
+#include <sl/rem.h>
+#include <cstddef>
+#include <string>
+#include <vector>
+
 namespace sl {
 class object {
     object* _parent{nullptr};
@@ -42,23 +46,34 @@ public:
     object(object* parent_object, std::string name);
 
     virtual std::string serialize();
+    /// Next sibling in the parent's children list, or nullptr.
     virtual object*  next();
+    /// Previous sibling in the parent's children list, or nullptr.
     virtual object*  previous();
+    /// Removes this object from its parent without deleting it.
     virtual rem::code detach();
-    virtual std::string const& id() { return _id;}
+    /// Attaches this object to another parent (detaches it from its current one first).
+    /// Rejects cycles (attaching an ancestor under one of its descendants).
+    virtual rem::code attach(object* new_parent);
+    [[nodiscard]] std::string const& id() const noexcept { return _id; }
+
 #pragma region links
+    [[nodiscard]] object* parent_object() noexcept { return _parent; }
+    [[nodiscard]] const object* parent_object() const noexcept { return _parent; }
+    [[nodiscard]] object::list& children() noexcept { return _children; }
+    [[nodiscard]] const object::list& children() const noexcept { return _children; }
+    [[nodiscard]] std::size_t child_count() const noexcept { return _children.size(); }
+
     template<typename T=sl::object> T* parent();
+    template<typename T=sl::object> const T* parent() const;
 protected:
 
+    /// Locates this object in its parent's children list.
     virtual object::iterator locate();
-    //object::list& children() { return _children; }
     object::list _children{};
-
-private:
-    object::iterator _pos{nullptr};  ///< positional iterator of this object from the parent's children list. Constantly updated on each movements.
 #pragma endregion links
-
 };
 template<typename T> T* object::parent() { return dynamic_cast<T*>(_parent); }
+template<typename T> const T* object::parent() const { return dynamic_cast<const T*>(_parent); }
 
 } // namespace sl
