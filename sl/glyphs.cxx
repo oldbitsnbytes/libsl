@@ -63,7 +63,7 @@ grapheme::list grapheme::db =
     c_github_folder          ,
     c_windows                ,
     c_pi                     ,
-    c_folder                 ,
+    c_open_folder            ,
     c_bug                    ,
     c_info                   ,
     c_warning                ,
@@ -128,7 +128,9 @@ grapheme::list grapheme::db =
     c_olivier,
     c_esc,
     c_debug_line,
-    c_shining_star
+    c_shining_star,
+    c_gear,
+    c_folder
 };
 
 namespace {
@@ -191,7 +193,7 @@ std::map<grapheme::value,const char*> glyph_names =
     {grapheme::github_folder      ,"github_folder"},
     {grapheme::windows            ,"windows"},
     {grapheme::pi                 ,"pi"},
-    {grapheme::folder             ,"folder"},
+    {grapheme::open_folder        ,"folder"},
     {grapheme::bug                ,"bug"},
     {grapheme::info               ,"info"},
     {grapheme::warning            ,"warning"},
@@ -255,9 +257,10 @@ std::map<grapheme::value,const char*> glyph_names =
     {grapheme::red_leaf            ,"red-leaf"},
     {grapheme::olivier             ,"olivier"},
     {grapheme::esc                 ,"esc"},
-    {grapheme::debug_line           ,""},
-{grapheme::shining_star              ,"shining-star"}
-
+    {grapheme::debug_line          ,""},
+    {grapheme::shining_star        ,"shining-star"},
+    {grapheme::gear                , "gear"},
+    {grapheme::folder              , "folder"}
 };
 }
 

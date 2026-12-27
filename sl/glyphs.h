@@ -78,7 +78,7 @@ struct  grapheme
     static constexpr value_type c_github_folder         = "";       //  GithubFolder
     static constexpr value_type c_windows               = "";       //  Windows
     static constexpr value_type c_pi                    = "";       //  Pi
-    static constexpr value_type c_folder                = "";       //  Folder
+    static constexpr value_type c_open_folder           = "";       //  Folder
     static constexpr value_type c_bug                   = "";       //  Bug
     static constexpr value_type c_info                  = "ⓘ";       //  Info
     static constexpr value_type c_warning               = "";       //  Warning
@@ -145,6 +145,8 @@ struct  grapheme
     static constexpr value_type c_esc                   = "󱊷"; // ESC
     static constexpr value_type c_debug_line            = "";
     static constexpr value_type c_shining_star          = "🌟";
+    static constexpr value_type c_gear                  = "⚙️";
+    static constexpr value_type c_folder                = "📁";
 
 
 
@@ -205,7 +207,7 @@ struct  grapheme
     static constexpr value github_folder        = 54;
     static constexpr value windows              = 55;
     static constexpr value pi                   = 56;
-    static constexpr value folder               = 57;
+    static constexpr value open_folder          = 57;
     static constexpr value bug                  = 58;
     static constexpr value info                 = 59;
     static constexpr value warning              = 60;
@@ -271,7 +273,8 @@ struct  grapheme
     static constexpr value esc                  = 120;
     static constexpr value debug_line           = 121;
     static constexpr value shining_star         = 122;
-
+    static constexpr value gear                 = 123;
+    static constexpr value folder               = 124;
 
     static grapheme::list db;
 

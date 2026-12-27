@@ -736,5 +736,17 @@
         .name="shining_star",
         .desc="shining_star",
         .value= "🌟",
+        .width = 1,
+    },
+    {
+        .name="gear",
+        .desc="gear",
+        .value= "⚙️",
         .width = 2,
+    },
+    {
+        .name="folder",
+        .desc="folder",
+        .value= "📁",
+        .width = 1,
     }
