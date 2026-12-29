@@ -1,8 +1,36 @@
+#include <charconv>
+#include <cstdint>
 #include <map>
 #include <sl/scanner.h>
 #include <sl/log.h>
+#include <system_error>
 namespace sl::lang
 {
+
+namespace
+{
+
+rem::code parse_digits(const sl::string& buf, int base, std::uint64_t& value)
+{
+    value = 0;
+    const std::string digits = *buf;
+    if (digits.empty())
+        return rem::Rejected;
+
+    const char* first = digits.data();
+    const char* last = first + digits.size();
+    const auto [ptr, ec] = std::from_chars(first, last, value, base);
+
+    if (ec == std::errc::invalid_argument)
+        return rem::Invalid;
+    if (ec == std::errc::result_out_of_range)
+        return rem::Overflow;
+    if (ptr != last)
+        return rem::Invalid;
+    return rem::Accepted;
+}
+
+} // namespace
 
 
 
@@ -141,13 +169,17 @@ scanner::numbers::Result scanner::scan_num_expr()
 {
     auto _ = log::enter("testing log::scope:");
     log::debug << "scanning numeric expression" << log::eol;
-    if (scanner::numbers data(*this); !!data())
+    scanner::numbers data(*this);
+    const rem::code R = data();
+    if (R == rem::Accepted)
     {
         log::debug << "sync'ing" << log::eol;
         sync();
         return {rem::Ready, data};
     }
-    return {rem::Rejected, {}};
+    if (R == rem::Rejected || R == rem::Empty)
+        return {rem::Rejected, {}};
+    return {R, {}};
 }
 
 
@@ -628,9 +660,17 @@ rem::code scanner::numbers::operator()()
 {
     auto _  = log::enter("Performing scan :");
     if (cursor == end) return rem::Empty;
-    if (!scan_base16() && !scan_base2() && !scan_base8() && !scan_base10()) return rem::Rejected;
 
-    return rem::Accepted;
+    if (const rem::code R = scan_base16(); R != rem::Rejected)
+        return R;
+    if (const rem::code R = scan_base2(); R != rem::Rejected)
+        return R;
+    if (const rem::code R = scan_base8(); R != rem::Rejected)
+        return R;
+    if (const rem::code R = scan_base10(); R != rem::Rejected)
+        return R;
+
+    return rem::Rejected;
 }
 
 
@@ -656,45 +696,53 @@ rem::code scanner::numbers::scan_base2()
     sl::string buf;
     Base = bases::Binary;
 
-    if(std::toupper(*a) == 'B')
-        buf << *a++;
-    else
-    {
-        if(*a == '0')
-        {
-            buf << *a++;
-            if (std::toupper(*a) == 'B')
-                buf << *a++;
-            else
-                return rem::Rejected;
-
-        }
-    }
-    if(a == cursor)
+    if (a == end)
         return rem::Rejected;
 
-
-    loop2:
-    if(*a == '\'') ++a;
-    if(!isdigit(*a))
-        return rem::Rejected;
-
-    while((a != end) && std::isdigit(*a)){
-        if(*a>='2')
-            return rem::Rejected;
-
-        buf << *a++;
-    }
-    if((a != end) && *a =='\'')
+    if (std::toupper(static_cast<unsigned char>(*a)) == 'B')
+        ++a;
+    else if (*a == '0')
     {
         ++a;
-        goto loop2;
+        if (a == end || std::toupper(static_cast<unsigned char>(*a)) != 'B')
+            return rem::Rejected;
+        ++a;
+    }
+    else
+        return rem::Rejected;
+
+    if (a == cursor)
+        return rem::Rejected;
+
+    for (;;)
+    {
+        if (a != end && *a == '\'') ++a;
+        if (a == end || !std::isdigit(static_cast<unsigned char>(*a)))
+            return rem::Rejected;
+
+        while ((a != end) && std::isdigit(static_cast<unsigned char>(*a)))
+        {
+            if (*a >= '2')
+                return rem::Rejected;
+
+            buf << *a++;
+        }
+        if ((a != end) && *a == '\'')
+        {
+            ++a;
+            continue;
+        }
+        break;
     }
 
-    if((a==cursor) || (buf.empty())) return rem::Rejected;// duh!!!
+    if ((a == cursor) || (buf.empty())) return rem::Rejected;// duh!!!
 
     segment = {cursor, a};
-    num_value = std::stoi(*buf, nullptr, 2);
+    std::uint64_t value{};
+    const rem::code R = parse_digits(buf, 2, value);
+    if (R != rem::Accepted)
+        return R;
+    num_value = static_cast<double>(value);
     Base = bases::Binary;
     scale_value();
     return rem::Accepted;
@@ -715,6 +763,8 @@ rem::code scanner::numbers::scan_base8()
     auto a = cursor;
     sl::string buf;
     Base = scanner::numbers::bases::Octal;
+    if (a == end)
+        return rem::Rejected;
     if(std::string_view prefixes = "ooq@&"; prefixes.find(*a) != std::string_view::npos )
         a++;
     else
@@ -725,7 +775,7 @@ rem::code scanner::numbers::scan_base8()
 
     loop8:
     //Rem::Debug() << "loop8: a on '" << Color::Yellow << *a << Color::Reset << '\'';
-    while((a != end) && std::isdigit(*a) && (*a <= '7'))
+    while((a != end) && std::isdigit(static_cast<unsigned char>(*a)) && (*a <= '7'))
     {
         buf << *a++;
         //rem::debug() << " pushed digit'" <<  color::yellow << *(a-1) << color::reset << "' into the buffer. next:'" << color::yellow << *a << color::reset << "'";
@@ -737,14 +787,18 @@ rem::code scanner::numbers::scan_base8()
     }
     //rem::debug() << "octal loop exit: a on '" << color::yellow << *a << color::reset << '\'';
 
-    if(((std::isdigit(*a) && (*a >= '7'))) || (a==cursor))
+    if(((a != end) && std::isdigit(static_cast<unsigned char>(*a)) && (*a >= '7')) || (a==cursor))
         return rem::Rejected;
 
     //--a;
     //rem::debug() << "base8: a on '" << color::yellow << *a << color::reset << "' - buffer: [" << color::yellow << buf << color::reset << "]";
     if(buf.empty()) return rem::Rejected;
     segment = {begin, a};
-    num_value = std::stoi(*buf, nullptr, 8);
+    std::uint64_t value{};
+    const rem::code R = parse_digits(buf, 8, value);
+    if (R != rem::Accepted)
+        return R;
+    num_value = static_cast<double>(value);
     Base = scanner::numbers::bases::Octal;
     scale_value();
     return rem::Accepted;
@@ -841,11 +895,13 @@ rem::code scanner::numbers::scan_base16()
     sl::string buf;
     Base = scanner::numbers::bases::HexaDecimal;
     // do not want to add '$'
+    if (a == end)
+        return rem::Rejected;
     if (*a == '0')
     {
         ++a;
 
-        if(std::toupper(*a) != 'X')
+        if(a == end || std::toupper(static_cast<unsigned char>(*a)) != 'X')
         {
             //rem::write() << " base 16 :Rejected @prefix '" << color::yellow << *a << color::reset << "'.";
             return rem::Rejected;
@@ -858,7 +914,7 @@ rem::code scanner::numbers::scan_base16()
 
     loop16:
     //rem::debug() << "loop16: a on '" << color::yellow << *a << color::reset << '\'';
-    while((a != end) && std::isxdigit(*a)) buf << *a++;
+    while((a != end) && std::isxdigit(static_cast<unsigned char>(*a))) buf << *a++;
     if((a != end) && (*a == '\'')){ ++a; goto loop16; }
     if(a==cursor) return rem::Rejected;
     //rem::debug() << rem::fn::func << "buffer contents '" << color::yellow << buf() << color::reset << '\'';
@@ -871,7 +927,11 @@ rem::code scanner::numbers::scan_base16()
     //    << Color::Yellow << Buf
     //    << Color::Reset << "] ";
     if(buf.empty()) return rem::Rejected;
-    num_value = std::stoi(*buf, nullptr, 16);
+    std::uint64_t value{};
+    const rem::code R = parse_digits(buf, 16, value);
+    if (R != rem::Accepted)
+        return R;
+    num_value = static_cast<double>(value);
     scale_value();
     return rem::Accepted;
 }

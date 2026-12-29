@@ -1,5 +1,17 @@
 # Changelog
-  
+
+## [Unreleased]
+### Fixed
+- **`sl::lang::scanner`**: Replaced `std::stoi` with non-throwing
+  `std::from_chars` for base 2, 8 and 16 numeric scanning, preventing
+  uncaught `std::invalid_argument`/`std::out_of_range` exceptions on large
+  literals or `b`/`B`-prefixed inputs.
+### Changed
+- Numeric scan errors now propagate as `rem::Invalid` / `rem::Overflow`
+  through `scanner::numbers::operator()` and `scanner::scan_num_expr()`.
+- Added bounds guards in base 2, 8 and 16 prefix and digit scanning; base 10
+  scanning remains unchanged.
+
 ## [1.0.15] - 2026-12-08
 ### Updated
 - **Documentation**: Updated `README.md` changelog and `CHANGELOG.md` with recent git history.
