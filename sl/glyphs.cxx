@@ -193,7 +193,7 @@ std::map<grapheme::value,const char*> glyph_names =
     {grapheme::github_folder      ,"github_folder"},
     {grapheme::windows            ,"windows"},
     {grapheme::pi                 ,"pi"},
-    {grapheme::open_folder        ,"folder"},
+    {grapheme::open_folder        ,"open_folder"},
     {grapheme::bug                ,"bug"},
     {grapheme::info               ,"info"},
     {grapheme::warning            ,"warning"},

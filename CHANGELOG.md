@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 ### Fixed
+- **`sl::glyphs`**: Corrected `grapheme::open_folder` name mapping from
+  `"folder"` to `"open_folder"`.
 - **`sl::lang::scanner`**: Replaced `std::stoi` with non-throwing
   `std::from_chars` for base 2, 8 and 16 numeric scanning, preventing
   uncaught `std::invalid_argument`/`std::out_of_range` exceptions on large
