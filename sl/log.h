@@ -36,7 +36,7 @@ public:
         time    = 3,
     };
 
-    log(std::string book_filename);
+    log(std::string logs_filename);
     ~log();
 
 
