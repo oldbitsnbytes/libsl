@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 ### Fixed
+- **`sl::log`**: Prevented use-after-free when logging after the `log` instance is destroyed — `log::~log()` now clears `out_file` after deleting it, and `log::entry::operator<<(log::ctrl)` / `log::open/stop/close()` guard against a null `out_file` instead of dereferencing freed memory.
 - **`sl::glyphs`**: Corrected `grapheme::open_folder` name mapping from
   `"folder"` to `"open_folder"`.
 - **`sl::lang::scanner`**: Replaced `std::stoi` with non-throwing

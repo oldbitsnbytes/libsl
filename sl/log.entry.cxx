@@ -121,7 +121,9 @@ log::entry & log::entry::operator<<(ctrl ctrl_) {
             case log::eol:
             case log::endl:
             case log::push:
-                log::out_file->push(*text);
+                if (log::out_file) {
+                    log::out_file->push(*text);
+                }
                 text.clear();
                 start_entry();
                 break;

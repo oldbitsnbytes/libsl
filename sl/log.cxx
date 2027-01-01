@@ -17,6 +17,7 @@
      if (log::book == this) {
          log::book = nullptr;
          delete log::out_file;
+         log::out_file = nullptr;
      }
  }
 
@@ -58,7 +59,7 @@
   *                     successfully closed. Returns rem::Rejected if the output file was not open.
   */
  rem::code log::stop() {
-     if (!log::out_file->is_open)
+     if (!log::out_file || !log::out_file->is_open)
          return rem::Rejected;
      //std::cout << "log::stop : [" << rem::Accepted << "]." << std::endl;
      log::out_file->stop_worker();
@@ -70,7 +71,7 @@
  rem::code log::open(std::ios_base::openmode a_mode) {
 
      std::lock_guard<std::mutex> lock(log::entry::ent_mtx);
-     if (log::out_file->is_open)
+     if (!log::out_file || log::out_file->is_open)
          return rem::Rejected;
      log::out_file->mode = a_mode;
      if (!log::out_file->open())
@@ -83,7 +84,7 @@
  }
 
  rem::code log::close() {
-     if (!log::out_file->is_open) {
+     if (!log::out_file || !log::out_file->is_open) {
          //std::cout << "log::close : [" << rem::Rejected << "]." << std::endl;
          return rem::Rejected;
      }
