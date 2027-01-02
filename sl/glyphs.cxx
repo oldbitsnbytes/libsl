@@ -265,7 +265,7 @@ std::map<grapheme::value,const char*> glyph_names =
 }
 
 
-// static grapheme::value last_tag_index = grapheme::esc;
+// static grapheme::value last_tag_index = grapheme::folder;
 
 glyph::list glyph::table={
 #include <sl/unicode_glyphs_table.i.h>
