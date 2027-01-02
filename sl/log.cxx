@@ -34,8 +34,8 @@
      sl::string top;
      text << '[' << sl::string::HH_MM_SS_mmm() << ']';
      text << " File: " << rem::strip_filename(_._location.file_name());
-     text << "| Line #" << _._location.line();
-     text << "| Function: " << rem::clean_pretty_function(_._location.function_name());
+     text << ", Line #" << _._location.line();
+     text << ", Function: " << rem::clean_pretty_function(_._location.function_name());
      //auto wd = text.length();
      //for (auto x=0; x<text.length(); x++) { top << sl::border_glyphes_set::Horizontal; }
      //log::write << top << log::eol;
